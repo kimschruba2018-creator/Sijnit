@@ -231,7 +231,6 @@
       transform: translateY(-1px);
     }
 
-    /* Collapsed state: hide everything in the category except the header */
     .contact-category.collapsed .contact-item,
     .contact-category.collapsed .topology-btn {
       display: none;
@@ -421,7 +420,6 @@
     .modal-overlay.active .modal-container {
       transform: scale(1);
     }
-    /* Wider modal for topology images */
     .modal-container.topology-modal {
       max-width: 90vw;
       width: 90vw;
@@ -502,8 +500,11 @@
       background: var(--border-light);
     }
 
-    /* Topology image modal: stretch + resizable */
+    /* =============================================================
+       TOPOLOGY IMAGE VIEWER: fit + zoom (wheel) + pan (drag)
+       ============================================================= */
     .topology-image-wrap {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -511,27 +512,64 @@
       border: 1px solid var(--border-light);
       border-radius: 1rem;
       padding: 0.8rem;
-      min-height: 160px;
-      overflow: auto;
-      resize: both;
-      max-width: 100%;
+      height: 70vh;
       max-height: 70vh;
-      cursor: nwse-resize;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
     }
+
+    .topology-image-wrap.dragging {
+      cursor: grabbing;
+    }
+
     .topology-image-wrap img {
-      width: 100%;
-      height: auto;
       max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
       border-radius: 0.6rem;
       display: block;
       object-fit: contain;
+      transform-origin: center center;
+      transition: transform 0.08s ease-out;
+      pointer-events: none;
+      user-select: none;
     }
+
     .topology-image-fallback {
       font-size: 0.8rem;
       color: var(--text-muted);
       text-align: center;
       padding: 1rem;
       line-height: 1.5;
+    }
+
+    .topology-viewer-hint {
+      font-size: 0.7rem;
+      margin-top: 8px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .topology-viewer-hint button {
+      background: var(--bg-input);
+      border: 1px solid var(--border-input);
+      color: var(--text-secondary);
+      padding: 0.25rem 0.7rem;
+      border-radius: 30px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .topology-viewer-hint button:hover {
+      border-color: var(--color-blue);
+      color: var(--color-blue);
     }
 
     .app-container {
@@ -1603,6 +1641,10 @@
         width: 96vw;
         max-width: 96vw;
       }
+      .topology-image-wrap {
+        height: 60vh;
+        max-height: 60vh;
+      }
     }
   </style>
 </head>
@@ -1628,13 +1670,13 @@
           <div id="conditionalContainer"></div>
           <div id="stepsBuilderContainer"></div>
 
-          <!-- Main Generate Container - Only shown for ISP, Noodles, Tech Dispatch SOW, and OOS Reason -->
+          <!-- Main Generate Container -->
           <div id="mainGenerateContainer" class="main-generate-container" style="display:none;">
             <button id="generateMainBtn" class="btn-generate btn-generate-full">✨ Generate Template →</button>
             <div id="mainOutput" class="section-output"></div>
           </div>
 
-          <!-- Customer Lookup Direct Link (always visible when selected) -->
+          <!-- Customer Lookup Direct Link -->
           <div id="customerLookupContainer" style="display:none;">
             <div class="template-output" style="border:1px solid var(--border-light); border-radius:0.75rem; margin-top:0.5rem;">
               <div style="margin-bottom:0.5rem; font-weight:600; color:var(--color-blue);">🔍 Customer Lookup</div>
@@ -1648,23 +1690,21 @@
             </div>
           </div>
 
-          <!-- Checkout Details Section (Tech Checkout only) -->
+          <!-- Checkout Details Section -->
           <div id="techCheckoutSection" class="tech-checkout-section">
             <div class="section-title">📋 Checkout Details</div>
             
-            <!-- ServiceNow Task Search - Auto-detect version -->
+            <!-- ServiceNow Task Search -->
             <div id="sapSearchContainer" class="sap-search-container">
               <div class="sap-title">🔍 ServiceNow Task Search</div>
               <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:0.5rem;">Auto-detects SAP numbers (starting with 302) vs Workmarket IDs</div>
               
-              <!-- Auto-detect status -->
               <div class="search-auto-detect" id="detectStatus">
                 <span>🔍 Detected:</span>
                 <span class="detected-badge sap" id="detectedBadge">SAP Number</span>
                 <span style="margin-left:auto; font-size:0.6rem; opacity:0.7;">Auto-detection active</span>
               </div>
               
-              <!-- Search Input and Single Button -->
               <div class="search-input-row">
                 <input type="text" id="sapSearchInput" placeholder="Enter SAP (starts with 302) or Workmarket ID..." style="flex:1; min-width:150px; padding:0.5rem 0.8rem; border:1px solid var(--border-input); border-radius:1rem; font-size:0.85rem; background:var(--bg-input); color:var(--text-primary);">
                 <button id="searchBtn" class="search-btn-single">
@@ -1675,13 +1715,8 @@
               <div class="search-hint">SAP numbers start with "302" · Everything else is treated as Workmarket ID</div>
             </div>
             
-            <!-- GROUP 2: Checkout Fields -->
             <div id="checkoutFieldsContainer"></div>
-            
-            <!-- GROUP 3: NOC Settings (UPDATED with Radio Buttons) -->
             <div id="checkoutConditionalContainer" class="checkout-conditional-wrapper"></div>
-            
-            <!-- GROUP 4: Fix Info Steps -->
             <div id="checkoutStepsContainer" class="checkout-steps-wrapper"></div>
             
             <div class="btn-container">
@@ -1690,14 +1725,12 @@
             <div id="checkoutOutput" class="section-output checkout-output"></div>
           </div>
 
-          <!-- GROUP 6+7: Combined Additional & Work Notes -->
+          <!-- Combined Additional & Work Notes -->
           <div id="combinedNotesSection" class="combined-notes-section">
             <div class="section-title">Additional Notes</div>
             
-            <!-- Additional Notes Fields -->
             <div id="additionalFieldsContainer"></div>
             
-            <!-- Work Notes Fields -->
             <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px dashed var(--border-light);">
               <div style="font-weight:600; font-size:0.85rem; color:var(--color-blue); margin-bottom:0.5rem;">⏱️ Work Notes</div>
               <div id="workNotesFieldsContainer"></div>
@@ -1721,7 +1754,7 @@
       <span>📞</span> Quick Contacts <span style="font-size:0.7rem; font-weight:normal;">(click any number to copy)</span>
     </div>
     <div class="contact-list">
-      <!-- Support Teams (collapsed by default) -->
+      <!-- Support Teams -->
       <div class="contact-category collapsed" id="cat-support">
         <div class="category-header">
           <div class="category-title">🔧 Support Teams</div>
@@ -1757,7 +1790,7 @@
         </div>
       </div>
 
-      <!-- Partners & Specialists (collapsed by default) -->
+      <!-- Partners & Specialists -->
       <div class="contact-category collapsed" id="cat-partners">
         <div class="category-header">
           <div class="category-title">🏢 Partners &amp; Specialists</div>
@@ -1781,7 +1814,7 @@
         </div>
       </div>
 
-      <!-- ISPs (collapsed by default) -->
+      <!-- ISPs -->
       <div class="contact-category collapsed" id="cat-isps">
         <div class="category-header">
           <div class="category-title">🌐 ISPs</div>
@@ -1817,26 +1850,22 @@
         </div>
       </div>
 
-      <!-- Topology (collapsed by default, below ISPs) -->
+      <!-- Topology (alphabetical, .jpeg) -->
       <div class="contact-category collapsed" id="cat-topology">
         <div class="category-header">
           <div class="category-title">🗺️ Topology</div>
           <button class="category-toggle" data-target="cat-topology" aria-label="Toggle Topology" aria-expanded="false">Show</button>
         </div>
-        <button class="topology-btn" id="pizzaRanchTopologyBtn" data-image="PR.png" data-title="Pizza Ranch">🍕 Pizza Ranch</button>
-        <button class="topology-btn" id="steakNShakeTopologyBtn" data-image="SnS.png" data-title="Steak n' Shake">🥤 Steak n' Shake</button>
+        <button class="topology-btn" id="fatBrandsTopologyBtn" data-image="FB.jpeg" data-title="Fat Brands">🍔 Fat Brands</button>
+        <button class="topology-btn" id="fogoDeChaoTopologyBtn" data-image="Fogo.jpeg" data-title="Fogo de Chao">🥩 Fogo de Chao</button>
+        <button class="topology-btn" id="pizzaRanchTopologyBtn" data-image="PR.jpeg" data-title="Pizza Ranch">🍕 Pizza Ranch</button>
+        <button class="topology-btn" id="steakNShakeTopologyBtn" data-image="SNS.jpeg" data-title="Steak n' Shake">🥤 Steak n' Shake</button>
+        <button class="topology-btn" id="tacoJohnsTopologyBtn" data-image="TJ.jpeg" data-title="Taco Johns">🌮 Taco Johns</button>
       </div>
 
-      <!-- Ghost Spiel Button -->
       <button id="ghostSpielBtn" class="sidebar-btn ghost-spiel-btn">👻 Ghost Spiel</button>
-      
-      <!-- SageVoice Script Button -->
       <button id="sagevoiceBtn" class="sidebar-btn sagevoice-btn">📞 SageVoice Script</button>
-
-      <!-- Dark Mode Toggle Button -->
       <button id="darkModeBtn" class="sidebar-btn dark-mode-btn">🌙 Dark Mode</button>
-
-      <!-- Water Tracker Toggle Button -->
       <button id="waterTrackerBtn" class="sidebar-btn water-tracker-btn">💧 Water Tracker: ON</button>
 
       <div class="contact-note">
@@ -1887,7 +1916,7 @@ Moving forward, you may also contact the SageVoice Support team directly at +1 (
   </div>
 </div>
 
-<!-- Topology Image Modal (wider + resizable image) -->
+<!-- Topology Image Modal (fit + zoom + pan) -->
 <div id="topologyModal" class="modal-overlay">
   <div class="modal-container topology-modal">
     <div class="modal-header topology">
@@ -1898,7 +1927,10 @@ Moving forward, you may also contact the SageVoice Support team directly at +1 (
       <div class="topology-image-wrap" id="topologyImageWrap">
         <div class="topology-image-fallback">Loading image…</div>
       </div>
-      <div style="font-size:0.7rem; margin-top:8px; color:var(--text-muted);">🖼️ Drag the bottom-right corner of the image area to resize. Image loads from your repo (relative path).</div>
+      <div class="topology-viewer-hint">
+        <span>🖱️ Scroll to zoom · Drag to pan</span>
+        <button id="resetTopologyZoomBtn">⟲ Reset view</button>
+      </div>
     </div>
     <div class="modal-footer">
       <button id="closeTopologyFooterBtn" class="close-modal-btn">Close</button>
@@ -2387,7 +2419,6 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
   const toastEl = document.getElementById("toast");
   const activeTemplateLabelSpan = document.getElementById("activeTemplateLabel");
 
-  // Ghost Spiel modal elements
   const ghostModal = document.getElementById("ghostModal");
   const ghostSpielBtn = document.getElementById("ghostSpielBtn");
   const closeModalBtn = document.getElementById("closeModalBtn");
@@ -2395,7 +2426,6 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
   const copyGhostSpielBtn = document.getElementById("copyGhostSpielBtn");
   const ghostSpielTextarea = document.getElementById("ghostSpielText");
 
-  // SageVoice modal elements
   const sagevoiceModal = document.getElementById("sagevoiceModal");
   const sagevoiceBtn = document.getElementById("sagevoiceBtn");
   const closeSagevoiceModalBtn = document.getElementById("closeSagevoiceModalBtn");
@@ -2403,7 +2433,6 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
   const copySagevoiceBtn = document.getElementById("copySagevoiceBtn");
   const sagevoiceTextarea = document.getElementById("sagevoiceText");
 
-  // Topology modal elements
   const topologyModal = document.getElementById("topologyModal");
   const topologyModalTitle = document.getElementById("topologyModalTitle");
   const topologyImageWrap = document.getElementById("topologyImageWrap");
@@ -2499,18 +2528,47 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     }
   }
 
-  // ---- Topology image modal ----
+  // =============================================================
+  // TOPOLOGY IMAGE VIEWER (fit + zoom + pan)
+  // =============================================================
+  let topoScale = 1;
+  let topoMinScale = 0.2;
+  let topoMaxScale = 8;
+  let topoX = 0;
+  let topoY = 0;
+  let topoDragging = false;
+  let topoStartX = 0;
+  let topoStartY = 0;
+  let topoImg = null;
+
+  function applyTopoTransform() {
+    if (!topoImg) return;
+    topoImg.style.transform = `translate(${topoX}px, ${topoY}px) scale(${topoScale})`;
+  }
+
+  function resetTopologyView() {
+    topoScale = 1;
+    topoX = 0;
+    topoY = 0;
+    applyTopoTransform();
+  }
+
   function openTopologyModal(title, imageUrl) {
     topologyModalTitle.textContent = title || 'Topology';
     topologyImageWrap.innerHTML = '<div class="topology-image-fallback">Loading image…</div>';
-    topologyImageWrap.style.width = '';
-    topologyImageWrap.style.height = '';
+    topoImg = null;
+    topoScale = 1;
+    topoX = 0;
+    topoY = 0;
 
     const img = document.createElement('img');
     img.alt = title || 'Topology image';
+    img.draggable = false;
     img.onload = () => {
       topologyImageWrap.innerHTML = '';
       topologyImageWrap.appendChild(img);
+      topoImg = img;
+      resetTopologyView();
     };
     img.onerror = () => {
       topologyImageWrap.innerHTML = '<div class="topology-image-fallback">⚠️ Could not load image.<br><span style="font-size:0.7rem; opacity:0.8;">' + escapeHtml(imageUrl) + '</span><br><span style="font-size:0.7rem; opacity:0.8;">Make sure the image is in the same folder as index.html on the GitHub Pages branch.</span></div>';
@@ -2520,7 +2578,67 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     topologyModal.classList.add("active");
   }
 
-  function closeTopologyModal() { topologyModal.classList.remove("active"); }
+  function closeTopologyModal() {
+    topologyModal.classList.remove("active");
+    topoDragging = false;
+    topologyImageWrap.classList.remove('dragging');
+  }
+
+  // Wheel zoom
+  topologyImageWrap.addEventListener('wheel', (e) => {
+    if (!topoImg) return;
+    e.preventDefault();
+    const delta = -e.deltaY;
+    const factor = delta > 0 ? 1.12 : 0.89;
+    const newScale = Math.min(topoMaxScale, Math.max(topoMinScale, topoScale * factor));
+    topoScale = newScale;
+    applyTopoTransform();
+  }, { passive: false });
+
+  // Drag to pan (mouse)
+  topologyImageWrap.addEventListener('mousedown', (e) => {
+    if (!topoImg) return;
+    topoDragging = true;
+    topoStartX = e.clientX - topoX;
+    topoStartY = e.clientY - topoY;
+    topologyImageWrap.classList.add('dragging');
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!topoDragging || !topoImg) return;
+    topoX = e.clientX - topoStartX;
+    topoY = e.clientY - topoStartY;
+    applyTopoTransform();
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!topoDragging) return;
+    topoDragging = false;
+    topologyImageWrap.classList.remove('dragging');
+  });
+
+  // Touch drag (basic)
+  topologyImageWrap.addEventListener('touchstart', (e) => {
+    if (!topoImg || e.touches.length !== 1) return;
+    topoDragging = true;
+    topoStartX = e.touches[0].clientX - topoX;
+    topoStartY = e.touches[0].clientY - topoY;
+  }, { passive: true });
+
+  topologyImageWrap.addEventListener('touchmove', (e) => {
+    if (!topoDragging || !topoImg || e.touches.length !== 1) return;
+    e.preventDefault();
+    topoX = e.touches[0].clientX - topoStartX;
+    topoY = e.touches[0].clientY - topoStartY;
+    applyTopoTransform();
+  }, { passive: false });
+
+  topologyImageWrap.addEventListener('touchend', () => {
+    topoDragging = false;
+  });
+
+  // Reset button
+  document.getElementById('resetTopologyZoomBtn')?.addEventListener('click', resetTopologyView);
 
   // =============================================================
   // CONTACT COPY
@@ -3154,7 +3272,6 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
   closeSagevoiceFooterBtn.addEventListener("click", closeSagevoiceModal);
   copySagevoiceBtn.addEventListener("click", copySagevoice);
 
-  // Close modals on overlay click
   ghostModal.addEventListener("click", (e) => {
     if (e.target === ghostModal) closeGhostModal();
   });
@@ -3165,10 +3282,13 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     if (e.target === topologyModal) closeTopologyModal();
   });
 
-  // Topology buttons (Pizza Ranch + Steak n' Shake)
+  // Topology buttons (alphabetical)
   const topologyButtons = [
+    document.getElementById("fatBrandsTopologyBtn"),
+    document.getElementById("fogoDeChaoTopologyBtn"),
     document.getElementById("pizzaRanchTopologyBtn"),
-    document.getElementById("steakNShakeTopologyBtn")
+    document.getElementById("steakNShakeTopologyBtn"),
+    document.getElementById("tacoJohnsTopologyBtn")
   ];
   topologyButtons.forEach(btn => {
     if (!btn) return;
