@@ -1,0 +1,3163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Sijnit Team 4 Template Forge</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', 'Inter', 'Helvetica Neue', sans-serif;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, fill 0.25s ease;
+    }
+
+    /* ===== LIGHT MODE (default) ===== */
+    :root {
+      --bg-body: linear-gradient(145deg, #eef2f7 0%, #dfe6ef 100%);
+      --bg-card: rgba(255, 255, 255, 0.96);
+      --bg-sidebar: rgba(255, 255, 255, 0.92);
+      --bg-header: #0f2b3d;
+      --bg-input: #fefefe;
+      --bg-output: #ffffff;
+      --bg-output-header: #f4f0e6;
+      --bg-conditional: #f9fbfd;
+      --bg-steps: #fef9ef;
+      --bg-private: linear-gradient(145deg, #fff5f9 0%, #fce4ed 100%);
+      --bg-sap: #f0f7fb;
+      --bg-lookup: #f0f4f8;
+      --text-primary: #1f2f3a;
+      --text-secondary: #2c3f4f;
+      --text-muted: #6c869b;
+      --border-light: #e2edf2;
+      --border-input: #cbdbe0;
+      --shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.15);
+      --shadow-card: 0 25px 45px -12px rgba(0, 0, 0, 0.2);
+      --shadow-btn: 0 2px 8px rgba(31, 110, 67, 0.3);
+      --color-ghost: #6b2e5e;
+      --color-ghost-hover: #8b3e7a;
+      --color-sage: #1a6e7a;
+      --color-sage-hover: #2a8e9a;
+      --color-green: #1f6e43;
+      --color-green-hover: #0f5a38;
+      --color-blue: #3b8fc2;
+      --color-orange: #e2a526;
+      --color-private: #8b2e5e;
+      --color-lookup: #0a7a9c;
+      --color-lookup-hover: #1a9aba;
+      --color-sap-btn: #f5a623;
+      --color-sap-btn-hover: #f7c948;
+      --color-dark-btn: #3d5a80;
+      --color-dark-btn-hover: #4d6a90;
+      --color-dark-btn-text: white;
+      --color-wm-btn: #6a4e9a;
+      --color-wm-btn-hover: #8a6eba;
+      --color-search-btn: #1f6e43;
+      --color-search-btn-hover: #0f5a38;
+      --color-detected-sap: #f5a623;
+      --color-detected-wm: #6a4e9a;
+      --color-timer: #3b8fc2;
+      --color-casey: #2d6a4f;
+      --color-casey-hover: #409f7a;
+      --color-fiesta: #8b4513;
+      --color-fiesta-hover: #a0522d;
+      --color-oos: #c0392b;
+      --color-oos-hover: #e74c3c;
+      --color-topology: #2a7a6f;
+      --color-topology-hover: #379a8c;
+    }
+
+    /* ===== DARK MODE ===== */
+    body.dark {
+      --bg-body: linear-gradient(145deg, #12161f 0%, #0a0d14 100%);
+      --bg-card: #1a2035;
+      --bg-sidebar: #151b2e;
+      --bg-header: #0b1420;
+      --bg-input: #252d45;
+      --bg-output: #1a2035;
+      --bg-output-header: #2a3348;
+      --bg-conditional: #1e2640;
+      --bg-steps: #1e2640;
+      --bg-private: linear-gradient(145deg, #1a1425 0%, #2a1a30 100%);
+      --bg-sap: #1a2a35;
+      --bg-lookup: #1a2a35;
+      --text-primary: #e2e8f0;
+      --text-secondary: #cbd5e6;
+      --text-muted: #8ba0ae;
+      --border-light: #2d3748;
+      --border-input: #3d4a60;
+      --shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.4);
+      --shadow-card: 0 25px 45px -12px rgba(0, 0, 0, 0.5);
+      --shadow-btn: 0 2px 8px rgba(31, 110, 67, 0.4);
+      --color-ghost: #8b3e7a;
+      --color-ghost-hover: #ab4e9a;
+      --color-sage: #2a8e9a;
+      --color-sage-hover: #4aaeba;
+      --color-green: #2a8a57;
+      --color-green-hover: #3aaa6a;
+      --color-blue: #5ab8e8;
+      --color-orange: #f5c84a;
+      --color-private: #ab4e9a;
+      --color-lookup: #1a9aba;
+      --color-lookup-hover: #2abada;
+      --color-sap-btn: #f5c84a;
+      --color-sap-btn-hover: #f7d84a;
+      --color-dark-btn: #f5b042;
+      --color-dark-btn-hover: #f5c84a;
+      --color-dark-btn-text: #1f2f3a;
+      --color-wm-btn: #9a7aba;
+      --color-wm-btn-hover: #ba9ada;
+      --color-search-btn: #2a8a57;
+      --color-search-btn-hover: #3aaa6a;
+      --color-detected-sap: #f5c84a;
+      --color-detected-wm: #9a7aba;
+      --color-timer: #5ab8e8;
+      --color-casey: #409f7a;
+      --color-casey-hover: #5abf9a;
+      --color-fiesta: #cd853f;
+      --color-fiesta-hover: #d2a679;
+      --color-oos: #e74c3c;
+      --color-oos-hover: #ff6b6b;
+      --color-topology: #379a8c;
+      --color-topology-hover: #4ab8a8;
+    }
+
+    body {
+      background: var(--bg-body);
+      min-height: 100vh;
+      padding: 2rem 1.5rem 4.5rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .dashboard {
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .main-area {
+      flex: 3;
+      min-width: 280px;
+    }
+
+    .contact-sidebar {
+      flex: 1;
+      min-width: 260px;
+      background: var(--bg-sidebar);
+      border-radius: 1.5rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(2px);
+      height: fit-content;
+      position: sticky;
+      top: 1.5rem;
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    .contact-header {
+      background: #1a4c6e;
+      padding: 1rem 1.2rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .contact-header span {
+      font-size: 1.2rem;
+    }
+
+    .contact-list {
+      padding: 0.8rem 0.2rem 0.8rem 0;
+      background: var(--bg-sidebar);
+    }
+
+    .contact-category {
+      margin: 0 0.8rem 0.8rem 1rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.5rem;
+    }
+
+    .category-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    /* === Contact category header + wide Show/Hide toggle === */
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .category-toggle {
+      background: var(--bg-input);
+      border: 1px solid var(--border-input);
+      color: var(--text-secondary);
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      line-height: 1.2;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 58px;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .category-toggle:hover {
+      background: var(--bg-conditional);
+      border-color: var(--color-blue);
+      color: var(--color-blue);
+      transform: translateY(-1px);
+    }
+
+    .contact-category.collapsed .contact-item {
+      display: none;
+    }
+
+    .contact-category.collapsed .category-title {
+      margin-bottom: 0;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0.5rem 0.5rem 0.5rem 0.8rem;
+      margin: 0.2rem 0;
+      border-radius: 12px;
+      transition: background 0.15s;
+      font-size: 0.8rem;
+      border-left: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .contact-item:hover {
+      background: var(--bg-conditional);
+      border-left-color: var(--color-blue);
+    }
+
+    .contact-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      pointer-events: none;
+    }
+
+    .contact-number {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.75rem;
+      color: #2c6e4f;
+      background: var(--bg-input);
+      padding: 0.2rem 0.5rem;
+      border-radius: 30px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    body.dark .contact-number {
+      color: #4a9a6a;
+    }
+
+    .contact-item:active {
+      background: var(--bg-conditional);
+      transform: scale(0.99);
+    }
+
+    /* Topology section button */
+    .topology-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--color-topology) 0%, var(--color-topology-hover) 100%);
+      color: white;
+      border: none;
+      padding: 0.55rem 0.8rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(42, 122, 111, 0.3);
+    }
+
+    .topology-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(42, 122, 111, 0.45);
+    }
+
+    /* Sidebar Buttons - Ghost, SageVoice, Dark Mode */
+    .sidebar-btn {
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 0.7rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .ghost-spiel-btn {
+      background: var(--color-ghost);
+    }
+
+    .ghost-spiel-btn:hover {
+      background: var(--color-ghost-hover);
+      transform: translateY(-1px);
+    }
+
+    .sagevoice-btn {
+      background: var(--color-sage);
+    }
+
+    .sagevoice-btn:hover {
+      background: var(--color-sage-hover);
+      transform: translateY(-1px);
+    }
+
+    .dark-mode-btn {
+      background: var(--color-dark-btn);
+      color: var(--color-dark-btn-text);
+    }
+
+    .dark-mode-btn:hover {
+      background: var(--color-dark-btn-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Water tracker toggle button */
+    .water-tracker-btn {
+      background: #0a7a9c;
+    }
+
+    .water-tracker-btn:hover {
+      background: #1a9aba;
+      transform: translateY(-1px);
+    }
+
+    .water-tracker-btn.off {
+      background: #5a6a75;
+    }
+
+    .water-tracker-btn.off:hover {
+      background: #6a7a85;
+    }
+
+    .contact-note {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 0.8rem;
+      text-align: center;
+      border-top: 1px dashed var(--border-light);
+      padding: 0.8rem 0.5rem 0.5rem;
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      visibility: hidden;
+      opacity: 0;
+      transition: visibility 0.2s, opacity 0.2s;
+    }
+    .modal-overlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+    .modal-container {
+      background: var(--bg-card);
+      max-width: 550px;
+      width: 90%;
+      border-radius: 2rem;
+      box-shadow: 0 30px 40px rgba(0,0,0,0.3);
+      overflow: hidden;
+      transform: scale(0.95);
+      transition: transform 0.2s;
+      color: var(--text-primary);
+    }
+    .modal-overlay.active .modal-container {
+      transform: scale(1);
+    }
+    .modal-header {
+      color: white;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-header.ghost {
+      background: var(--color-ghost);
+    }
+    .modal-header.sagevoice {
+      background: var(--color-sage);
+    }
+    .modal-header.topology {
+      background: var(--color-topology);
+    }
+    .modal-header h3 {
+      font-weight: 600;
+      font-size: 1.2rem;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .close-modal {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.6rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .modal-body {
+      padding: 1.5rem;
+    }
+    .modal-body textarea {
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid var(--border-input);
+      border-radius: 1rem;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      resize: vertical;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      min-height: 120px;
+    }
+    .modal-footer {
+      padding: 1rem 1.5rem 1.5rem;
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+    }
+    .copy-script-btn, .close-modal-btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .copy-script-btn {
+      background: var(--color-green);
+      color: white;
+    }
+    .copy-script-btn:hover {
+      background: var(--color-green-hover);
+    }
+    .close-modal-btn {
+      background: var(--border-input);
+      color: var(--text-primary);
+    }
+    .close-modal-btn:hover {
+      background: var(--border-light);
+    }
+
+    /* Topology image modal */
+    .topology-image-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: 1rem;
+      padding: 0.8rem;
+      min-height: 160px;
+      overflow: hidden;
+    }
+    .topology-image-wrap img {
+      max-width: 100%;
+      max-height: 65vh;
+      border-radius: 0.6rem;
+      display: block;
+      object-fit: contain;
+    }
+    .topology-image-fallback {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 1rem;
+      line-height: 1.5;
+    }
+
+    .app-container {
+      background: var(--bg-card);
+      border-radius: 2rem;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .header {
+      background: var(--bg-header);
+      padding: 1.2rem 1.8rem;
+      color: white;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header h1:before {
+      content: "📋";
+      font-size: 1.6rem;
+    }
+
+    .header p {
+      font-size: 0.8rem;
+      margin-top: 0.3rem;
+      opacity: 0.8;
+    }
+
+    .main-content {
+      padding: 1.8rem;
+    }
+
+    .selector-section {
+      background: var(--bg-input);
+      border-radius: 1.25rem;
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 1.6rem;
+      border: 1px solid var(--border-light);
+    }
+
+    .section-label {
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--color-blue);
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .template-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .template-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-input);
+      padding: 0.6rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text-primary);
+    }
+
+    .template-btn:hover {
+      background: var(--bg-conditional);
+      border-color: var(--color-blue);
+      transform: translateY(-1px);
+    }
+
+    .template-btn.active {
+      background: #0f2b3d;
+      border-color: #0f2b3d;
+      color: white;
+      box-shadow: 0 5px 12px rgba(15, 43, 61, 0.2);
+    }
+
+    body.dark .template-btn.active {
+      background: var(--color-blue);
+      border-color: var(--color-blue);
+    }
+
+    .form-panel {
+      background: var(--bg-card);
+      border-radius: 1.25rem;
+      border: 1px solid var(--border-light);
+      padding: 1.2rem 1.4rem;
+      margin-bottom: 1.8rem;
+      transition: all 0.2s;
+      box-shadow: 0 6px 12px -8px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      color: var(--color-blue);
+      border-left: 4px solid var(--color-blue);
+      padding-left: 12px;
+    }
+
+    .input-group {
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .input-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .input-group input,
+    .input-group textarea,
+    .input-group select {
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--border-input);
+      border-radius: 1rem;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-family: inherit;
+    }
+
+    .input-group textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .input-group input:focus,
+    .input-group textarea:focus,
+    .input-group select:focus {
+      outline: none;
+      border-color: var(--color-blue);
+      box-shadow: 0 0 0 3px rgba(59, 143, 194, 0.2);
+    }
+
+    /* Radio button group styles */
+    .radio-group {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      padding: 0.3rem 0;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .radio-option input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: var(--color-blue);
+      margin: 0;
+    }
+
+    .radio-option input[type="radio"]:checked + span {
+      color: var(--color-blue);
+    }
+
+    .radio-option span {
+      font-weight: 600;
+    }
+
+    .conditional-section {
+      background: var(--bg-conditional);
+      border-radius: 1rem;
+      padding: 0.8rem 1rem;
+      margin: 0.8rem 0 1rem 0;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--color-blue);
+    }
+
+    .conditional-section .conditional-title {
+      font-weight: 600;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+      color: var(--color-blue);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .conditional-section .conditional-title .badge {
+      background: var(--color-blue);
+      color: white;
+      font-size: 0.55rem;
+      padding: 0.1rem 0.6rem;
+      border-radius: 30px;
+      letter-spacing: 0.5px;
+    }
+
+    .conditional-section-noodles {
+      border-left-color: var(--color-orange);
+    }
+
+    .conditional-section-noodles .conditional-title {
+      color: var(--color-orange);
+    }
+
+    .conditional-section-noodles .conditional-title .badge {
+      background: var(--color-orange);
+    }
+
+    .conditional-section-tech {
+      border-left-color: var(--color-private);
+    }
+
+    .conditional-section-tech .conditional-title {
+      color: var(--color-private);
+    }
+
+    .conditional-section-tech .conditional-title .badge {
+      background: var(--color-private);
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .checkbox-option {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+    }
+
+    .checkbox-option input {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      accent-color: var(--color-green);
+    }
+
+    .steps-list-area {
+      background: var(--bg-steps);
+      border-radius: 1rem;
+      padding: 0.7rem 0.9rem;
+      margin: 0.5rem 0 0.8rem 0;
+      border-left: 3px solid var(--color-orange);
+    }
+
+    .steps-header {
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: var(--color-orange);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+
+    .steps-control {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .step-input-group {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .step-input-group input {
+      flex: 1;
+      padding: 0.5rem 0.8rem;
+      border-radius: 60px;
+      border: 1px solid var(--border-input);
+      font-size: 0.8rem;
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    .add-step-btn {
+      background: var(--color-orange);
+      border: none;
+      padding: 0 1rem;
+      border-radius: 60px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .add-step-btn:hover {
+      background: #c48b1a;
+      transform: translateY(-1px);
+    }
+
+    body.dark .add-step-btn {
+      color: #1f2f3a;
+    }
+
+    body.dark .add-step-btn:hover {
+      background: #f5d84a;
+    }
+
+    .steps-list {
+      margin-top: 10px;
+      list-style: none;
+    }
+
+    .step-item {
+      background: var(--bg-card);
+      margin: 5px 0;
+      padding: 6px 10px;
+      border-radius: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      border: 1px solid var(--border-light);
+      font-family: monospace;
+    }
+
+    .step-text {
+      word-break: break-word;
+      flex: 1;
+      color: var(--text-primary);
+    }
+
+    .step-text:before {
+      content: "• ";
+      font-weight: bold;
+      color: var(--color-orange);
+    }
+
+    .remove-step {
+      background: none;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      margin-left: 8px;
+      font-weight: bold;
+    }
+
+    .remove-step:hover {
+      color: #c0392b;
+    }
+
+    .btn-generate {
+      background: linear-gradient(135deg, var(--color-green) 0%, #2a8a57 100%);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 2rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-btn);
+      width: auto;
+    }
+
+    .btn-generate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(31, 110, 67, 0.4);
+      background: linear-gradient(135deg, #2a8a57 0%, #36a86a 100%);
+    }
+
+    .btn-generate:active {
+      transform: translateY(0);
+    }
+
+    .btn-generate-full {
+      background: linear-gradient(135deg, #0f2b3d 0%, #1a4c6e 100%);
+      box-shadow: 0 2px 8px rgba(15, 43, 61, 0.3);
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .btn-generate-full:hover {
+      background: linear-gradient(135deg, #1a4c6e 0%, #2a6a8e 100%);
+      box-shadow: 0 4px 16px rgba(15, 43, 61, 0.4);
+    }
+
+    .btn-generate-checkout {
+      background: linear-gradient(135deg, var(--color-green) 0%, #2a8a57 100%);
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-generate-checkout:hover {
+      background: linear-gradient(135deg, #2a8a57 0%, #36a86a 100%);
+      box-shadow: 0 4px 16px rgba(31, 110, 67, 0.4);
+    }
+
+    .btn-generate-additional {
+      background: linear-gradient(135deg, #2c5a7a 0%, #3a7a9a 100%);
+      box-shadow: 0 2px 8px rgba(44, 90, 122, 0.3);
+    }
+
+    .btn-generate-additional:hover {
+      background: linear-gradient(135deg, #3a7a9a 0%, #4a9aba 100%);
+      box-shadow: 0 4px 16px rgba(44, 90, 122, 0.4);
+    }
+
+    .btn-generate-worknotes {
+      background: linear-gradient(135deg, var(--color-private) 0%, #ab4e9a 100%);
+      box-shadow: 0 2px 8px rgba(107, 46, 94, 0.3);
+    }
+
+    .btn-generate-worknotes:hover {
+      background: linear-gradient(135deg, #ab4e9a 0%, #cb6eba 100%);
+      box-shadow: 0 4px 16px rgba(107, 46, 94, 0.4);
+    }
+
+    .btn-generate-casey {
+      background: linear-gradient(135deg, var(--color-casey) 0%, #2d8a6f 100%);
+      box-shadow: 0 2px 8px rgba(45, 106, 79, 0.3);
+    }
+
+    .btn-generate-casey:hover {
+      background: linear-gradient(135deg, var(--color-casey-hover) 0%, #4abf8a 100%);
+      box-shadow: 0 4px 16px rgba(45, 106, 79, 0.4);
+    }
+
+    .btn-generate-fiesta {
+      background: linear-gradient(135deg, var(--color-fiesta) 0%, #a0522d 100%);
+      box-shadow: 0 2px 8px rgba(139, 69, 19, 0.3);
+    }
+
+    .btn-generate-fiesta:hover {
+      background: linear-gradient(135deg, #a0522d 0%, #cd853f 100%);
+      box-shadow: 0 4px 16px rgba(139, 69, 19, 0.4);
+    }
+
+    .btn-generate-oos {
+      background: linear-gradient(135deg, var(--color-oos) 0%, #e74c3c 100%);
+      box-shadow: 0 2px 8px rgba(192, 57, 43, 0.3);
+    }
+
+    .btn-generate-oos:hover {
+      background: linear-gradient(135deg, var(--color-oos-hover) 0%, #ff6b6b 100%);
+      box-shadow: 0 4px 16px rgba(192, 57, 43, 0.4);
+    }
+
+    .btn-container {
+      margin-top: 0.5rem;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-container .btn-generate {
+      margin-top: 0;
+    }
+
+    .section-output {
+      margin-top: 0.5rem;
+      width: 100%;
+    }
+
+    .section-output .template-output {
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-light);
+    }
+
+    .output-section {
+      background: var(--bg-output);
+      border-radius: 1.25rem;
+      border: 1px solid var(--border-light);
+      margin-top: 0.5rem;
+    }
+
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 1.2rem;
+      background: var(--bg-output-header);
+      border-top-left-radius: 1.25rem;
+      border-top-right-radius: 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .output-header span {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 0.8rem;
+    }
+
+    .copy-btn {
+      background: none;
+      border: 1px solid var(--border-input);
+      padding: 0.3rem 0.9rem;
+      border-radius: 2rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text-primary);
+    }
+
+    .copy-btn:hover {
+      background: var(--bg-conditional);
+      border-color: var(--color-blue);
+    }
+
+    .template-output {
+      padding: 1.2rem 1.4rem;
+      background: var(--bg-output);
+      border-bottom-left-radius: 1.25rem;
+      border-bottom-right-radius: 1.25rem;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .placeholder-message {
+      color: var(--text-muted);
+      font-style: italic;
+      font-family: inherit;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-header);
+      color: white;
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      z-index: 1000;
+      backdrop-filter: blur(8px);
+    }
+
+    .footer-note {
+      font-size: 0.65rem;
+      text-align: center;
+      padding: 0.8rem 0.5rem 1rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-light);
+      margin-top: 1rem;
+    }
+
+    .tech-checkout-section {
+      display: none;
+      margin-top: 0.5rem;
+      border-top: 2px dashed var(--border-light);
+      padding-top: 1rem;
+    }
+
+    .tech-checkout-section.visible {
+      display: block;
+    }
+
+    .tech-checkout-section .section-title {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--color-blue);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tech-checkout-additional {
+      display: none;
+      margin-top: 0.5rem;
+      border-top: 2px dashed var(--border-light);
+      padding-top: 1rem;
+    }
+
+    .tech-checkout-additional.visible {
+      display: block;
+    }
+
+    .tech-checkout-additional .section-title {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--color-blue);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dual-output-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .output-card {
+      background: var(--bg-output);
+      border-radius: 1.25rem;
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+    }
+
+    .output-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 1rem;
+      background: var(--bg-output-header);
+      border-bottom: 1px solid var(--border-light);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .output-card-header span {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 0.8rem;
+    }
+
+    .output-card .copy-btn {
+      background: none;
+      border: 1px solid var(--border-input);
+      padding: 0.2rem 0.8rem;
+      border-radius: 2rem;
+      font-size: 0.65rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .output-card .copy-btn:hover {
+      background: var(--bg-conditional);
+      border-color: var(--color-blue);
+    }
+
+    .output-card .template-output {
+      padding: 0.8rem 1rem;
+      background: var(--bg-output);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    /* Combined Notes Section */
+    .combined-notes-section {
+      display: none;
+      margin-top: 1rem;
+      border: 1px solid var(--border-light);
+      border-radius: 1rem;
+      padding: 1rem;
+      background: var(--bg-card);
+      position: relative;
+    }
+
+    .combined-notes-section.visible {
+      display: block;
+    }
+
+    .combined-notes-section .section-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--color-blue);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .combined-notes-section .section-title:before {
+      content: "📋";
+      font-size: 1rem;
+    }
+
+    .combined-notes-section .input-group label {
+      color: var(--text-secondary);
+    }
+
+    .combined-notes-section .input-group input {
+      border-color: var(--border-input);
+    }
+
+    .combined-notes-section .input-group input:focus {
+      border-color: var(--color-blue);
+      box-shadow: 0 0 0 3px rgba(59, 143, 194, 0.2);
+    }
+
+    .combined-output {
+      background: var(--bg-output);
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+      border-radius: 0.75rem;
+      padding: 0.8rem 1rem;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      margin-top: 0.5rem;
+    }
+
+    .combined-output .placeholder-message {
+      color: var(--text-muted);
+    }
+
+    .checkout-output {
+      margin-top: 0.5rem;
+    }
+
+    .main-generate-container {
+      margin-top: 1rem;
+    }
+
+    .checkout-conditional-wrapper {
+      margin-top: 0.5rem;
+    }
+
+    .checkout-steps-wrapper {
+      margin-top: 0.5rem;
+    }
+
+    .fixed-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: var(--bg-header);
+      backdrop-filter: blur(10px);
+      padding: 0.6rem 1.5rem;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.7rem;
+      letter-spacing: 0.3px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .fixed-footer .heart {
+      color: #e74c6f;
+      display: inline-block;
+      animation: pulse 1.5s ease-in-out infinite;
+      font-size: 0.8rem;
+    }
+
+    .fixed-footer .highlight {
+      color: var(--color-blue);
+      font-weight: 600;
+    }
+
+    .fixed-footer .divider {
+      opacity: 0.3;
+      user-select: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    /* Customer Lookup specific styles */
+    .lookup-button-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .lookup-btn {
+      background: linear-gradient(135deg, var(--color-lookup) 0%, #1a9aba 100%);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 2rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 3px 12px rgba(10, 122, 156, 0.3);
+      width: 100%;
+      text-decoration: none;
+    }
+
+    .lookup-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(10, 122, 156, 0.4);
+      background: linear-gradient(135deg, var(--color-lookup-hover) 0%, #2abada 100%);
+    }
+
+    .lookup-btn .edge-icon {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 0.1rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .lookup-info {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 0.2rem;
+    }
+
+    /* ServiceNow Task Search styles - Auto-detect version */
+    .sap-search-container {
+      background: var(--bg-sap);
+      border-radius: 0.75rem;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border-light);
+    }
+
+    .sap-search-container .sap-title {
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--color-blue);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-auto-detect {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      padding: 0.3rem 0.6rem;
+      background: var(--bg-conditional);
+      border-radius: 30px;
+      border: 1px solid var(--border-light);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .search-auto-detect .detected-badge {
+      font-weight: 700;
+      padding: 0.1rem 0.5rem;
+      border-radius: 20px;
+      font-size: 0.65rem;
+    }
+
+    .detected-badge.sap {
+      background: var(--color-detected-sap);
+      color: #1f2f3a;
+    }
+
+    .detected-badge.wm {
+      background: var(--color-detected-wm);
+      color: white;
+    }
+
+    body.dark .detected-badge.sap {
+      color: #1f2f3a;
+    }
+
+    body.dark .detected-badge.wm {
+      color: #1f2f3a;
+    }
+
+    .search-input-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-input-row input {
+      flex: 1;
+      min-width: 150px;
+      padding: 0.5rem 0.8rem;
+      border: 1px solid var(--border-input);
+      border-radius: 1rem;
+      font-size: 0.85rem;
+      background: var(--bg-input);
+      color: var(--text-primary);
+    }
+
+    .search-btn-single {
+      background: linear-gradient(135deg, var(--color-search-btn) 0%, #2a8a57 100%);
+      color: white;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 2rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      flex: 0 1 auto;
+      min-width: 120px;
+    }
+
+    .search-btn-single:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, var(--color-search-btn-hover) 0%, #3aaa6a 100%);
+      box-shadow: 0 4px 16px rgba(31, 110, 67, 0.4);
+    }
+
+    .search-btn-single .badge {
+      font-size: 0.55rem;
+      background: rgba(0,0,0,0.15);
+      padding: 0.05rem 0.3rem;
+      border-radius: 4px;
+    }
+
+    .search-hint {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* =============================================================
+       WATER CONSUMPTION NOTIFICATION
+       ============================================================= */
+    .water-notification {
+      position: fixed;
+      bottom: 70px;
+      right: 20px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      padding: 0.6rem 1rem;
+      border-radius: 1rem;
+      box-shadow: 0 8px 24px -6px rgba(10, 122, 156, 0.35);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid #0a7a9c;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 1500;
+      white-space: nowrap;
+    }
+
+    .water-notification.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .water-notification .drop-icon {
+      font-size: 1.1rem;
+      line-height: 1;
+      animation: droplet-bob 1.6s ease-in-out infinite;
+    }
+
+    @keyframes droplet-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .water-notification .water-amount {
+      color: #0a7a9c;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-weight: 700;
+    }
+
+    body.dark .water-notification {
+      border-left-color: #2abada;
+      box-shadow: 0 8px 24px -6px rgba(42, 186, 218, 0.3);
+    }
+
+    body.dark .water-notification .water-amount {
+      color: #2abada;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 1rem 1rem 4rem 1rem;
+      }
+      .dashboard {
+        flex-direction: column;
+      }
+      .contact-sidebar {
+        position: static;
+        width: 100%;
+        order: 2;
+      }
+      .main-area {
+        order: 1;
+      }
+      .main-content {
+        padding: 1rem;
+      }
+      .fixed-footer {
+        font-size: 0.6rem;
+        padding: 0.4rem 0.8rem;
+        gap: 0.4rem;
+      }
+      .search-input-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-btn-single {
+        width: 100%;
+      }
+      .radio-group {
+        gap: 0.8rem;
+      }
+      .water-notification {
+        right: 12px;
+        bottom: 60px;
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="dashboard">
+  <!-- MAIN TEMPLATE AREA -->
+  <div class="main-area">
+    <div class="app-container">
+      <div class="header">
+        <h1>Sijnit Team 4 Template Forge</h1>
+        <p>Team 4 · Agent Toolkit</p>
+      </div>
+      <div class="main-content">
+        <div class="selector-section">
+          <div class="section-label"><span>📁</span> SELECT TEMPLATE</div>
+          <div class="template-buttons" id="templateButtonsContainer"></div>
+          <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 10px;">⚡ Current: <strong id="activeTemplateLabel">Customer Lookup</strong></div>
+        </div>
+
+        <div class="form-panel" id="dynamicFormPanel">
+          <div class="form-title" id="formTitle">Template details</div>
+          <div id="inputFieldsContainer"></div>
+          <div id="conditionalContainer"></div>
+          <div id="stepsBuilderContainer"></div>
+
+          <!-- Main Generate Container - Only shown for ISP, Noodles, Tech Dispatch SOW, and OOS Reason -->
+          <div id="mainGenerateContainer" class="main-generate-container" style="display:none;">
+            <button id="generateMainBtn" class="btn-generate btn-generate-full">✨ Generate Template →</button>
+            <div id="mainOutput" class="section-output"></div>
+          </div>
+
+          <!-- Customer Lookup Direct Link (always visible when selected) -->
+          <div id="customerLookupContainer" style="display:none;">
+            <div class="template-output" style="border:1px solid var(--border-light); border-radius:0.75rem; margin-top:0.5rem;">
+              <div style="margin-bottom:0.5rem; font-weight:600; color:var(--color-blue);">🔍 Customer Lookup</div>
+              <div class="lookup-button-container">
+                <a id="customerLookupLink" href="#" target="_blank" class="lookup-btn">
+                  🚀 Search Site (MS Edge)
+                  <span class="edge-icon">EDGE</span>
+                </a>
+                <div class="lookup-info">Opens in a new tab using Microsoft Edge browser</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Checkout Details Section (Tech Checkout only) -->
+          <div id="techCheckoutSection" class="tech-checkout-section">
+            <div class="section-title">📋 Checkout Details</div>
+            
+            <!-- ServiceNow Task Search - Auto-detect version -->
+            <div id="sapSearchContainer" class="sap-search-container">
+              <div class="sap-title">🔍 ServiceNow Task Search</div>
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:0.5rem;">Auto-detects SAP numbers (starting with 302) vs Workmarket IDs</div>
+              
+              <!-- Auto-detect status -->
+              <div class="search-auto-detect" id="detectStatus">
+                <span>🔍 Detected:</span>
+                <span class="detected-badge sap" id="detectedBadge">SAP Number</span>
+                <span style="margin-left:auto; font-size:0.6rem; opacity:0.7;">Auto-detection active</span>
+              </div>
+              
+              <!-- Search Input and Single Button -->
+              <div class="search-input-row">
+                <input type="text" id="sapSearchInput" placeholder="Enter SAP (starts with 302) or Workmarket ID..." style="flex:1; min-width:150px; padding:0.5rem 0.8rem; border:1px solid var(--border-input); border-radius:1rem; font-size:0.85rem; background:var(--bg-input); color:var(--text-primary);">
+                <button id="searchBtn" class="search-btn-single">
+                  🔍 <span id="searchBtnLabel">Search</span>
+                  <span class="badge">NEW TAB</span>
+                </button>
+              </div>
+              <div class="search-hint">SAP numbers start with "302" · Everything else is treated as Workmarket ID</div>
+            </div>
+            
+            <!-- GROUP 2: Checkout Fields -->
+            <div id="checkoutFieldsContainer"></div>
+            
+            <!-- GROUP 3: NOC Settings (UPDATED with Radio Buttons) -->
+            <div id="checkoutConditionalContainer" class="checkout-conditional-wrapper"></div>
+            
+            <!-- GROUP 4: Fix Info Steps -->
+            <div id="checkoutStepsContainer" class="checkout-steps-wrapper"></div>
+            
+            <div class="btn-container">
+              <button id="generateCheckoutBtn" class="btn-generate btn-generate-checkout">📋 Generate Checkout Details</button>
+            </div>
+            <div id="checkoutOutput" class="section-output checkout-output"></div>
+          </div>
+
+          <!-- GROUP 6+7: Combined Additional & Work Notes -->
+          <div id="combinedNotesSection" class="combined-notes-section">
+            <div class="section-title">Additional Notes</div>
+            
+            <!-- Additional Notes Fields -->
+            <div id="additionalFieldsContainer"></div>
+            
+            <!-- Work Notes Fields -->
+            <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px dashed var(--border-light);">
+              <div style="font-weight:600; font-size:0.85rem; color:var(--color-blue); margin-bottom:0.5rem;">⏱️ Work Notes</div>
+              <div id="workNotesFieldsContainer"></div>
+            </div>
+            
+            <div class="btn-container">
+              <button id="generateCombinedNotesBtn" class="btn-generate btn-generate-checkout">📋 Generate All Notes</button>
+            </div>
+            <div id="combinedNotesOutput" class="section-output"></div>
+          </div>
+        </div>
+
+        <div class="footer-note">💡 Tech Checkout: Add each fix step → each gets a bullet. Select NOC option for acknowledgment.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT SIDEBAR with Ghost Spiel, SageVoice, and Dark Mode triggers -->
+  <div class="contact-sidebar">
+    <div class="contact-header">
+      <span>📞</span> Quick Contacts <span style="font-size:0.7rem; font-weight:normal;">(click any number to copy)</span>
+    </div>
+    <div class="contact-list">
+      <!-- Support Teams (collapsed by default) -->
+      <div class="contact-category collapsed" id="cat-support">
+        <div class="category-header">
+          <div class="category-title">🔧 Support Teams</div>
+          <button class="category-toggle" data-target="cat-support" aria-label="Toggle Support Teams" aria-expanded="false">Show</button>
+        </div>
+        <div class="contact-item" data-number="773-475-4015" data-name="Team 2 Support">
+          <span class="contact-name">Team 2 Support</span>
+          <span class="contact-number">773-475-4015</span>
+        </div>
+        <div class="contact-item" data-number="773-475-4032" data-name="Team 3 Support">
+          <span class="contact-name">Team 3 Support</span>
+          <span class="contact-number">773-475-4032</span>
+        </div>
+        <div class="contact-item" data-number="773-475-4024" data-name="Team 4 Support">
+          <span class="contact-name">Team 4 Support</span>
+          <span class="contact-number">773-475-4024</span>
+        </div>
+        <div class="contact-item" data-number="703-848-1025" data-name="Team 6 Support">
+          <span class="contact-name">Team 6 Support</span>
+          <span class="contact-number">703-848-1025</span>
+        </div>
+        <div class="contact-item" data-number="833 528 5055" data-name="SageVoice (VoIP)">
+          <span class="contact-name">SageVoice (VoIP)</span>
+          <span class="contact-number">833 528 5055</span>
+        </div>
+        <div class="contact-item" data-number="918 270 7007" data-name="Digital Signage">
+          <span class="contact-name">Digital Signage</span>
+          <span class="contact-number">918 270 7007</span>
+        </div>
+        <div class="contact-item" data-number="(770) 369-9100" data-name="DG (VSAT team)">
+          <span class="contact-name">DG (VSAT team)</span>
+          <span class="contact-number">(770) 369-9100</span>
+        </div>
+      </div>
+
+      <!-- Partners & Specialists (collapsed by default) -->
+      <div class="contact-category collapsed" id="cat-partners">
+        <div class="category-header">
+          <div class="category-title">🏢 Partners &amp; Specialists</div>
+          <button class="category-toggle" data-target="cat-partners" aria-label="Toggle Partners and Specialists" aria-expanded="false">Show</button>
+        </div>
+        <div class="contact-item" data-number="515-446-6200" data-name="Caseys NOC">
+          <span class="contact-name">Caseys NOC</span>
+          <span class="contact-number">515-446-6200</span>
+        </div>
+        <div class="contact-item" data-number="877-977-3744" data-name="Fiesta HD">
+          <span class="contact-name">Fiesta HD</span>
+          <span class="contact-number">877-977-3744</span>
+        </div>
+        <div class="contact-item" data-number="866-482-5376" data-name="Valero HD">
+          <span class="contact-name">Valero HD</span>
+          <span class="contact-number">866-482-5376 (option 4)</span>
+        </div>
+        <div class="contact-item" data-number="919-307-7051" data-name="Victra HD">
+          <span class="contact-name">Victra HD</span>
+          <span class="contact-number">919-307-7051</span>
+        </div>
+      </div>
+
+      <!-- ISPs (collapsed by default) -->
+      <div class="contact-category collapsed" id="cat-isps">
+        <div class="category-header">
+          <div class="category-title">🌐 ISPs</div>
+          <button class="category-toggle" data-target="cat-isps" aria-label="Toggle ISPs" aria-expanded="false">Show</button>
+        </div>
+        <div class="contact-item" data-number="(800) 732-3960" data-name="AT&T PE">
+          <span class="contact-name">AT&amp;T PE</span>
+          <span class="contact-number">(800) 732-3960</span>
+        </div>
+        <div class="contact-item" data-number="(866) 308-1054" data-name="Comcast">
+          <span class="contact-name">Comcast</span>
+          <span class="contact-number">(866) 308-1054</span>
+        </div>
+        <div class="contact-item" data-number="(877) 225-0005" data-name="COX">
+          <span class="contact-name">COX</span>
+          <span class="contact-number">(877) 225-0005</span>
+        </div>
+        <div class="contact-item" data-number="(855) 478-4743" data-name="Granite">
+          <span class="contact-name">Granite</span>
+          <span class="contact-number">(855) 478-4743</span>
+        </div>
+        <div class="contact-item" data-number="(800) 379-7412" data-name="Mediacom">
+          <span class="contact-name">Mediacom</span>
+          <span class="contact-number">(800) 379-7412</span>
+        </div>
+        <div class="contact-item" data-number="(844) 350-5679" data-name="Spectrum">
+          <span class="contact-name">Spectrum</span>
+          <span class="contact-number">(844) 350-5679</span>
+        </div>
+        <div class="contact-item" data-number="(800) 525-0481" data-name="Verizon">
+          <span class="contact-name">Verizon</span>
+          <span class="contact-number">(800) 525-0481</span>
+        </div>
+      </div>
+
+      <!-- Topology section (always visible, below ISPs) -->
+      <div class="contact-category" id="cat-topology">
+        <div class="category-title">🗺️ Topology</div>
+        <button class="topology-btn" id="pizzaRanchTopologyBtn" data-image="https://www.google.com/logos/doodles/2026/christmas-2026-dec-25-6753651837111397-law.gif">🍕 Pizza Ranch</button>
+      </div>
+
+      <!-- Ghost Spiel Button -->
+      <button id="ghostSpielBtn" class="sidebar-btn ghost-spiel-btn">👻 Ghost Spiel</button>
+      
+      <!-- SageVoice Script Button -->
+      <button id="sagevoiceBtn" class="sidebar-btn sagevoice-btn">📞 SageVoice Script</button>
+
+      <!-- Dark Mode Toggle Button -->
+      <button id="darkModeBtn" class="sidebar-btn dark-mode-btn">🌙 Dark Mode</button>
+
+      <!-- Water Tracker Toggle Button -->
+      <button id="waterTrackerBtn" class="sidebar-btn water-tracker-btn">💧 Water Tracker: ON</button>
+
+      <div class="contact-note">
+        💡 Click any number above to copy it instantly.<br>
+        👻 Use "Ghost Spiel" for no-answer calls.<br>
+        📞 Use "SageVoice Script" for warm transfers.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Ghost Spiel Modal -->
+<div id="ghostModal" class="modal-overlay">
+  <div class="modal-container">
+    <div class="modal-header ghost">
+      <h3><span>👻</span> Ghost Spiel · No Response Script</h3>
+      <button class="close-modal" id="closeModalBtn">&times;</button>
+    </div>
+    <div class="modal-body">
+      <textarea id="ghostSpielText" rows="6" readonly>since there's is no response on the other line, I'll be ending this call to give way to other calls. For assistance you can call us back at 773-475-4024, once again that is 773-475-4024. 
+Thank you for calling SageNet Help Desk and have a great day.</textarea>
+      <div style="font-size:0.7rem; margin-top:8px; color:var(--text-muted);">💬 Customize if needed — the number is ready to use.</div>
+    </div>
+    <div class="modal-footer">
+      <button id="copyGhostSpielBtn" class="copy-script-btn">📋 Copy Script</button>
+      <button id="closeModalFooterBtn" class="close-modal-btn">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- SageVoice Modal -->
+<div id="sagevoiceModal" class="modal-overlay">
+  <div class="modal-container">
+    <div class="modal-header sagevoice">
+      <h3><span>📞</span> SageVoice · Warm Transfer Script</h3>
+      <button class="close-modal" id="closeSagevoiceModalBtn">&times;</button>
+    </div>
+    <div class="modal-body">
+      <textarea id="sagevoiceText" rows="8" readonly>To improve service and enhance your support experience, I will transfer your call to our SageVoice Support team, which has direct access to our Voice Engineering specialists for faster resolution and more efficient assistance.
+
+Moving forward, you may also contact the SageVoice Support team directly at +1 (833) 528-5055 or via email at voicesupport@sagenet.com.</textarea>
+      <div style="font-size:0.7rem; margin-top:8px; color:var(--text-muted);">💬 Use this script when transferring a customer to SageVoice Support.</div>
+    </div>
+    <div class="modal-footer">
+      <button id="copySagevoiceBtn" class="copy-script-btn">📋 Copy Script</button>
+      <button id="closeSagevoiceFooterBtn" class="close-modal-btn">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Topology Image Modal -->
+<div id="topologyModal" class="modal-overlay">
+  <div class="modal-container">
+    <div class="modal-header topology">
+      <h3><span>🗺️</span> <span id="topologyModalTitle">Topology</span></h3>
+      <button class="close-modal" id="closeTopologyModalBtn">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="topology-image-wrap" id="topologyImageWrap">
+        <div class="topology-image-fallback">Loading image…</div>
+      </div>
+      <div style="font-size:0.7rem; margin-top:8px; color:var(--text-muted);">🖼️ Image loaded from link. If it doesn't render, the source may be a session-only blob URL or blocked.</div>
+    </div>
+    <div class="modal-footer">
+      <button id="closeTopologyFooterBtn" class="close-modal-btn">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast-msg">✅ Copied!</div>
+
+<!-- Water consumption notification (non-intrusive, bottom-right) -->
+<div id="waterNotification" class="water-notification" role="status" aria-live="polite">
+  <span class="drop-icon">💧</span>
+  <span>Water consumed: <span class="water-amount" id="waterAmount">0.00 mL</span></span>
+</div>
+
+<!-- Fixed Footer Bar -->
+<div class="fixed-footer">
+  <span>⚡ Built with</span>
+  <span class="heart">❤️</span>
+  <span>by <span class="highlight">AI</span></span>
+  <span class="divider">|</span>
+  <span>For personal use by <span class="highlight">Kelvin</span></span>
+  <span class="divider">|</span>
+  <span>© 2026 · Sijnit Team 4 Template Forge</span>
+</div>
+
+<script>
+  // =============================================================
+  // DARK MODE TOGGLE
+  // =============================================================
+  let darkMode = false;
+  const darkModeBtn = document.getElementById('darkModeBtn');
+  
+  darkModeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    darkMode = !darkMode;
+    darkModeBtn.textContent = darkMode ? '☀️ Light Mode' : '🌙 Dark Mode';
+    showToast(`🌓 ${darkMode ? 'Dark' : 'Light'} mode enabled`);
+  });
+
+  // =============================================================
+  // WATER TRACKER
+  // =============================================================
+  let waterTrackerEnabled = true;
+  let waterNotifyTimer = null;
+  const waterTrackerBtn = document.getElementById('waterTrackerBtn');
+  const waterNotification = document.getElementById('waterNotification');
+  const waterAmountEl = document.getElementById('waterAmount');
+
+  const WATER_RANGES = {
+    customerlookup:  { min: 0.3,  max: 1.0 },
+    isp:             { min: 1.0,  max: 2.5 },
+    noodles:         { min: 1.2,  max: 3.0 },
+    techcheckout:    { min: 1.5,  max: 3.5 },
+    techdispatchsow: { min: 1.5,  max: 3.5 },
+    oosreason:       { min: 2.0,  max: 4.5 },
+    combinedNotes:   { min: 2.0,  max: 4.5 },
+    default:         { min: 0.8,  max: 2.0 }
+  };
+
+  function getRandomWaterAmount(templateId) {
+    const range = WATER_RANGES[templateId] || WATER_RANGES.default;
+    return (Math.random() * (range.max - range.min) + range.min);
+  }
+
+  function showWaterNotification(templateId) {
+    if (!waterTrackerEnabled) return;
+
+    const ml = getRandomWaterAmount(templateId);
+    const display = ml >= 1000 ? (ml / 1000).toFixed(2) + ' L' : ml.toFixed(2) + ' mL';
+
+    waterAmountEl.textContent = display;
+    waterNotification.classList.add('show');
+
+    if (waterNotifyTimer) clearTimeout(waterNotifyTimer);
+    waterNotifyTimer = setTimeout(() => {
+      waterNotification.classList.remove('show');
+    }, 3200);
+  }
+
+  waterTrackerBtn.addEventListener('click', () => {
+    waterTrackerEnabled = !waterTrackerEnabled;
+    if (waterTrackerEnabled) {
+      waterTrackerBtn.textContent = '💧 Water Tracker: ON';
+      waterTrackerBtn.classList.remove('off');
+      showToast('💧 Water tracker enabled');
+    } else {
+      waterTrackerBtn.textContent = '💧 Water Tracker: OFF';
+      waterTrackerBtn.classList.add('off');
+      waterNotification.classList.remove('show');
+      showToast('💧 Water tracker disabled');
+    }
+  });
+
+  // =============================================================
+  // SERVICE NOW TASK SEARCH - AUTO-DETECT VERSION
+  // =============================================================
+  let detectedType = 'sap';
+
+  function detectSearchType(value) {
+    if (!value || value.trim() === '') {
+      detectedType = 'sap';
+      updateDetectionUI('sap', 'Waiting for input...');
+      return;
+    }
+    if (value.trim().startsWith('302')) {
+      detectedType = 'sap';
+      updateDetectionUI('sap', 'SAP Number detected');
+    } else {
+      detectedType = 'wm';
+      updateDetectionUI('wm', 'Workmarket ID detected');
+    }
+  }
+
+  function updateDetectionUI(type, message) {
+    const badge = document.getElementById('detectedBadge');
+    if (type === 'sap') {
+      badge.textContent = 'SAP Number';
+      badge.className = 'detected-badge sap';
+    } else {
+      badge.textContent = 'Workmarket ID';
+      badge.className = 'detected-badge wm';
+    }
+    const btnLabel = document.getElementById('searchBtnLabel');
+    btnLabel.textContent = type === 'sap' ? 'Search SAP' : 'Search WM ID';
+  }
+
+  function performSearch() {
+    const input = document.getElementById('sapSearchInput');
+    if (!input) return;
+    const value = input.value.trim();
+    if (!value) {
+      showToast('⚠️ Please enter a search value');
+      input.focus();
+      return;
+    }
+
+    detectSearchType(value);
+
+    let url = '';
+    if (detectedType === 'sap') {
+      url = `https://sagenet.service-now.com/x_sagen_dp_task_list.do?sysparm_query=u_sap_numberSTARTSWITH${encodeURIComponent(value)}&sysparm_first_row=1&sysparm_view=case&sysparm_choice_query_raw=&sysparm_list_header_search=true`;
+    } else {
+      url = `https://sagenet.service-now.com/x_sagen_dp_task_list.do?sysparm_query=u_wm_idSTARTSWITH${encodeURIComponent(value)}&sysparm_first_row=1&sysparm_view=case&sysparm_choice_query_raw=&sysparm_list_header_search=true`;
+    }
+    window.open(url, '_blank');
+    showToast(`🔍 Opening ServiceNow ${detectedType === 'sap' ? 'SAP' : 'Workmarket ID'} search for: ${value}`);
+  }
+
+  const searchInput = document.getElementById('sapSearchInput');
+  if (searchInput) {
+    searchInput.addEventListener('input', function() {
+      detectSearchType(this.value);
+    });
+    searchInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        performSearch();
+      }
+    });
+  }
+
+  document.getElementById('searchBtn')?.addEventListener('click', performSearch);
+  detectSearchType('');
+
+  // =============================================================
+  // TEMPLATE DEFINITIONS
+  // =============================================================
+  const TEMPLATES = {
+    customerlookup: {
+      name: "Customer Lookup",
+      fields: [
+        { key: "street", label: "Street Address", placeholder: "e.g., 123 Main St", required: true },
+        { key: "zip", label: "ZIP Code", placeholder: "e.g., 90210", required: true }
+      ],
+      hasConditionals: false,
+      hasStepsBuilder: false,
+      hasAdditionalFields: false,
+      hasWorkNotes: false,
+      hasCheckoutFields: false,
+      hasMainGenerate: false,
+      urlTemplate: `https://sagenet.service-now.com/now/nav/ui/classic/params/target/customer_account_list.do%3Fsysparm_query%3Dcustomer%253Dtrue%255EstreetSTARTSWITH{{street}}%255EzipSTARTSWITH{{zip}}%26sysparm_first_row%3D1%26sysparm_view%3Dcase%26sysparm_choice_query_raw%3D%26sysparm_list_header_search%3Dtrue`,
+      generateUrl: function(fieldValues) {
+        let url = this.urlTemplate;
+        const streetEncoded = encodeURIComponent(fieldValues.street || "");
+        const zipEncoded = encodeURIComponent(fieldValues.zip || "");
+        url = url.replace(/\{\{street\}\}/g, streetEncoded);
+        url = url.replace(/\{\{zip\}\}/g, zipEncoded);
+        return url;
+      }
+    },
+    isp: {
+      name: "ISP Troubleshooting",
+      fields: [
+        { key: "provider", label: "ISP Provider", placeholder: "e.g., Comcast", required: true },
+        { key: "cid", label: "CID", placeholder: "Customer ID", required: true },
+        { key: "ban", label: "BAN", placeholder: "Billing Account Number", required: true }
+      ],
+      hasConditionals: false,
+      hasStepsBuilder: false,
+      hasAdditionalFields: false,
+      hasWorkNotes: false,
+      hasCheckoutFields: false,
+      hasMainGenerate: true,
+      bodyTemplate: `Hi Team,\n\nPlease engage with ISP {{provider}} check for any active outages. Request a thorough modem health check (modem status, signal levels, device connected) and perform a remote reboot if needed.\n\nISP NAME: {{provider}}\nCID: {{cid}}\nBAN: {{ban}}`,
+      generateOutput: function(fieldValues) {
+        let out = this.bodyTemplate;
+        this.fields.forEach(f => { out = out.replace(new RegExp(`\\{\\{${f.key}\\}\\}`, "g"), fieldValues[f.key] || ""); });
+        return out;
+      }
+    },
+    noodles: {
+      name: "Noodles IT Email",
+      fields: [
+        { key: "fl", label: "FL (Store ID/Location)", placeholder: "Store #042, Miami FL", required: true },
+        { key: "address", label: "Address", placeholder: "Full street address", required: true }
+      ],
+      hasConditionals: true,
+      hasStepsBuilder: false,
+      hasAdditionalFields: false,
+      hasWorkNotes: false,
+      hasCheckoutFields: false,
+      hasMainGenerate: true,
+      conditionalOptions: [
+        { id: "cpIssue", label: "📡 Include CP Issue (Cradlepoint)", key: "cp" },
+        { id: "bbIssue", label: "🌐 Include BB Issue (Broadband)", key: "bb" }
+      ],
+      getStatusLine: function(cpSelected, bbSelected) {
+        if (cpSelected && bbSelected) {
+          return "The site is currently on hard down, and we require your assistance in performing Layer 1 troubleshooting.";
+        } else if (cpSelected && !bbSelected) {
+          return "The site's backup connection is currently down, and we require your assistance in performing Layer 1 troubleshooting.";
+        } else if (!cpSelected && bbSelected) {
+          return "The site's primary connection is currently down, and we require your assistance in performing Layer 1 troubleshooting.";
+        }
+        return "The site is currently experiencing connectivity issues, and we require your assistance in performing Layer 1 troubleshooting.";
+      },
+      bodyTemplateRaw: `to: IT-Support@noodles.com\n\nHello Noodles IT,\n\nGood day!\n\nWe have detected that Noodles Store {{fl}}, located at {{address}}. {{STATUS_LINE}}\n\n{{CP_SECTION}}{{BB_SECTION}}\nOnce completed, please contact Sagenet so we can check connectivity from our end.\nWe will be checking with the ISP in the meantime for any potential outages or reported events. However, we will not proceed with a dispatch unless the issue persists after L1 troubleshooting is completed and your approval is given.\n\nThank you!\n\nBest regards,`,
+      cpSectionText: `(For CP issue)\nPlease follow the steps below:\n- Ensure the Fortinet 60F WAN 2 cable is connected to the Cradlepoint modem (IBR650C). Please reseat the cable at both ends.\n- Verify that the CP modem is powered on.\n- Check and note the LED indicators on the Fortinet 60F WAN 2 and the modem.\n- Ensure all cables are securely and properly connected.\n- Power cycle (reboot) the CP modem and note the LED lights again after the reboot.\n\n`,
+      bbSectionText: `(For BB issue)\nPlease follow the steps below:\n- Ensure the Fortinet 60F WAN 1 cable is connected to the modem. Please reseat the cable at both ends.\n- Verify that the Fortinet and modem is powered on.\n- Check and note the LED indicators on the FGT WAN 1 and the modem.\n- Ensure all cables are securely and properly connected.\n- Power cycle (reboot) the ISP modem and FGT and note the LED lights again after the reboot.\n\n`,
+      generateOutput: function(fieldValues, conditionalState) {
+        let cpPart = conditionalState.cp ? this.cpSectionText : "";
+        let bbPart = conditionalState.bb ? this.bbSectionText : "";
+        const statusLine = this.getStatusLine(conditionalState.cp, conditionalState.bb);
+
+        let result = this.bodyTemplateRaw
+          .replace("{{STATUS_LINE}}", statusLine)
+          .replace("{{CP_SECTION}}", cpPart)
+          .replace("{{BB_SECTION}}", bbPart);
+
+        result = result.replace(/\{\{fl\}\}/g, fieldValues.fl || "").replace(/\{\{address\}\}/g, fieldValues.address || "");
+
+        if (!conditionalState.cp && !conditionalState.bb) {
+          result = result.replace(statusLine, statusLine + "\n\n⚠️ No issue type selected (CP/BB). Please select at least one.");
+        }
+
+        return result;
+      }
+    },
+    techcheckout: {
+      name: "Tech Checkout",
+      checkoutFields: [
+        { key: "caseNumber", label: "Case Number", placeholder: "e.g., CAS-2024-12345", required: true },
+        { key: "fl", label: "FL (Store / Location)", placeholder: "Store #221, Orlando", required: true },
+        { key: "reason", label: "Reason for dispatch", placeholder: "Brief dispatch reason", required: true }
+      ],
+      additionalFields: [
+        { key: "tech", label: "Tech Name", placeholder: "e.g., John Doe", required: true },
+        { key: "tcb", label: "Tech Callback Number", placeholder: "e.g., 555-123-4567", required: true },
+        { key: "appro", label: "Approved By (Higher Tier)", placeholder: "e.g., Sarah M. - Tier 3", required: false }
+      ],
+      workNotesFields: [
+        { key: "departureTime", label: "Departure Time", placeholder: "e.g., 2:30 PM EST", required: true }
+      ],
+      hasConditionals: true,
+      hasStepsBuilder: true,
+      hasAdditionalFields: true,
+      hasWorkNotes: true,
+      hasCheckoutFields: true,
+      hasMainGenerate: false,
+      hasSapSearch: true,
+      conditionalOptions: [
+        { id: "nocNone", label: "None (No NOC acknowledgment)", key: "none" },
+        { id: "nocCasey", label: "Casey's NOC", key: "casey" },
+        { id: "nocFiesta", label: "Fiesta HD", key: "fiesta" }
+      ],
+      getCheckoutOutput: function(fieldValues, stepsList, nocOption, nocValue, fiestaValue) {
+        let stepsBullet = "";
+        if (stepsList.length === 0) stepsBullet = "No steps recorded.\n";
+        else stepsBullet = stepsList.map(step => `- ${step}`).join("\n");
+
+        let nocLine = "";
+        if (nocOption === 'casey') {
+          nocLine = `\nWorked with Casey's NOC ${nocValue || '[NOC Name missing]'}`;
+        } else if (nocOption === 'fiesta') {
+          nocLine = `\nWorked with Fiesta HD ${fiestaValue || '[Fiesta HD Name missing]'}`;
+        }
+
+        return `Hello\n\n${fieldValues.caseNumber || ""} // ${fieldValues.fl || ""}\n\nReason for dispatch: ${fieldValues.reason || ""}\n\nFix info:\n${stepsBullet}${nocLine}\n\nTech good to go? Billable?`;
+      },
+      getCombinedNotesOutput: function(fieldValues, additionalValues, stepsList, nocOption, nocValue, fiestaValue, departureTime) {
+        function formatPhoneNumber(phone) {
+          if (!phone) return '';
+          const cleaned = phone.replace(/\D/g, '');
+          if (cleaned.length === 10) {
+            return `(${cleaned.slice(0,3)}) ${cleaned.slice(3,6)}-${cleaned.slice(6,10)}`;
+          }
+          return phone;
+        }
+
+        let additionalOutput = `Tech: ${additionalValues.tech || ''}\n`;
+        additionalOutput += `CB#: ${formatPhoneNumber(additionalValues.tcb || '')}\n`;
+        additionalOutput += `Posted in P06 dispatch approval`;
+        if (additionalValues.appro && additionalValues.appro.trim() !== '') {
+          additionalOutput += `\nApproved by: ${additionalValues.appro}`;
+        }
+
+        let stepsBullet = "";
+        if (stepsList.length === 0) stepsBullet = "No steps recorded.";
+        else stepsBullet = stepsList.map(step => `- ${step}`).join("\n");
+
+        let nocLine = "";
+        if (nocOption === 'casey') {
+          nocLine = `\nPOC / NOC Caseys NOC: ${nocValue || '[NOC Name missing]'}`;
+        } else if (nocOption === 'fiesta') {
+          nocLine = `\nPOC / NOC Fiesta HD: ${fiestaValue || '[Fiesta HD Name missing]'}`;
+        }
+
+        let workNotesOutput = `Initial Findings: ${fieldValues.reason || ''}\n`;
+        workNotesOutput += `Fix Info:\n${stepsBullet}${nocLine}\n`;
+        workNotesOutput += `Departure Time: ${departureTime || ''}`;
+
+        return additionalOutput + '\n\n' + workNotesOutput;
+      }
+    },
+    techdispatchsow: {
+      name: "Tech Dispatch SOW",
+      fields: [
+        { key: "sdesc", label: "Short Description", placeholder: "Brief description of the work", required: true },
+        { key: "desc", label: "Description", placeholder: "Detailed description of the work to be performed", required: true, type: "textarea" }
+      ],
+      hasRadio: true,
+      radioOptions: [
+        { value: "casey", label: "Casey's SOW" },
+        { value: "fiesta", label: "Fiesta/Others SOW" }
+      ],
+      hasSubDropdown: true,
+      subDropdownOptions: {
+        casey: [
+          { value: "na", label: "N/A" },
+          { value: "broadband", label: "Broadband" },
+          { value: "router", label: "Router" },
+          { value: "leo", label: "LEO" },
+          { value: "special", label: "Special Handling" }
+        ],
+        fiesta: [
+          { value: "na", label: "N/A" },
+          { value: "broadband", label: "Broadband" },
+          { value: "router", label: "Router" },
+          { value: "leo", label: "LEO" },
+          { value: "special", label: "Special Handling" }
+        ]
+      },
+      hasConditionals: false,
+      hasStepsBuilder: false,
+      hasAdditionalFields: false,
+      hasWorkNotes: false,
+      hasCheckoutFields: false,
+      hasMainGenerate: true,
+      generateOutput: function(fieldValues, radioValue, subDropdownValue) {
+        const optionLabels = {
+          'na': 'N/A',
+          'broadband': 'Broadband',
+          'router': 'Router',
+          'leo': 'LEO',
+          'special': 'Special Handling'
+        };
+        const subOptionLabel = optionLabels[subDropdownValue] || subDropdownValue || 'N/A';
+        
+        let wmTemplateLine = '';
+        if (subDropdownValue !== 'na') {
+          wmTemplateLine = `WM Template: ${subOptionLabel}\n\n`;
+        }
+        
+        if (radioValue === 'casey') {
+          return `${wmTemplateLine}Short Description: ${fieldValues.sdesc || ''}
+
+Description:
+*** Tech will need to call 773-453-2713 Option 1 and work with a Casey's NOC agent for support. After working with Casey's NOC, the tech must call SageNet NOC (choosing Option 2 from the same number) to report findings and be released by a SageNet agent after completing work and before leaving the site. ***
+
+${fieldValues.desc || ''}
+
+If there are parts to return, the Tech will need to return parts back to SageNet using the supplied shipping label. If no label is provided, please ask the SageNet NOC agent for a return label.`;
+        } else {
+          return `${wmTemplateLine}Short Description: ${fieldValues.sdesc || ''}
+
+Description:
+${fieldValues.desc || ''}
+
+This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of the SageNet NOC when on site or for any questions.`;
+        }
+      }
+    },
+    oosreason: {
+      name: "OOS Reason",
+      fields: [
+        { key: "reasonDispatched", label: "Reason Dispatched", placeholder: "e.g., Needed a technician to visit the site to verify the network infrastructure", required: true, type: "textarea" },
+        { key: "workPerformed", label: "Work Performed", placeholder: "e.g., Sorted and checked cables, replaced cable from Comcast modem to FGT", required: true, type: "textarea" },
+        { key: "oosReason", label: "OOS Reason", placeholder: "e.g., Cable maintenance is out of scope", required: true, type: "textarea" },
+        { key: "partsMaterials", label: "Parts/Materials", placeholder: "e.g., Ethernet cable (replacement between the FGT and modem)", required: true, type: "textarea" },
+        { key: "extraTime", label: "Extra Time or Customer-Requested Work (Optional)", placeholder: "e.g., Any additional info from the ticket not mentioned in your post", required: false, type: "textarea" }
+      ],
+      hasConditionals: false,
+      hasStepsBuilder: false,
+      hasAdditionalFields: false,
+      hasWorkNotes: false,
+      hasCheckoutFields: false,
+      hasMainGenerate: true,
+      generateOutput: function(fieldValues) {
+        const extraTimeValue = fieldValues.extraTime && fieldValues.extraTime.trim() !== '' 
+          ? fieldValues.extraTime 
+          : 'N/A';
+        
+        return `• Reason Dispatched: ${fieldValues.reasonDispatched || ''}
+• Work Performed: ${fieldValues.workPerformed || ''}
+• OOS Reason: ${fieldValues.oosReason || ''}
+• Parts/Materials: ${fieldValues.partsMaterials || ''}
+• Extra Time or Customer-Requested Work (Optional): ${extraTimeValue}`;
+      }
+    }
+  };
+
+  // =============================================================
+  // APP STATE
+  // =============================================================
+  let currentTemplateId = "customerlookup";
+  let fieldValues = { provider: "", cid: "", ban: "", fl: "", address: "", caseNumber: "", reason: "", street: "", zip: "", sdesc: "", desc: "", reasonDispatched: "", workPerformed: "", oosReason: "", partsMaterials: "", extraTime: "" };
+  let additionalValues = { tech: "", tcb: "", appro: "" };
+  let workNotesValues = { departureTime: "" };
+  let radioValues = { techdispatchsow: "casey" };
+  let subDropdownValues = { techdispatchsow: "na" };
+  let nocOption = "none";
+  let nocValue = "";
+  let fiestaValue = "";
+  
+  let conditionalStates = {
+    customerlookup: { cp: false, bb: false, noc: false },
+    isp: { cp: false, bb: false, noc: false },
+    noodles: { cp: false, bb: false, noc: false },
+    techcheckout: { cp: false, bb: false, noc: false },
+    techdispatchsow: { cp: false, bb: false, noc: false },
+    oosreason: { cp: false, bb: false, noc: false }
+  };
+  
+  function getCurrentConditionalState() {
+    return conditionalStates[currentTemplateId] || { cp: false, bb: false, noc: false };
+  }
+  
+  let techSteps = [];
+
+  // =============================================================
+  // DOM ELEMENTS
+  // =============================================================
+  const templateButtonsContainer = document.getElementById("templateButtonsContainer");
+  const inputFieldsContainer = document.getElementById("inputFieldsContainer");
+  const conditionalContainer = document.getElementById("conditionalContainer");
+  const stepsBuilderContainer = document.getElementById("stepsBuilderContainer");
+  const checkoutFieldsContainer = document.getElementById("checkoutFieldsContainer");
+  const checkoutConditionalContainer = document.getElementById("checkoutConditionalContainer");
+  const checkoutStepsContainer = document.getElementById("checkoutStepsContainer");
+  const additionalFieldsContainer = document.getElementById("additionalFieldsContainer");
+  const workNotesFieldsContainer = document.getElementById("workNotesFieldsContainer");
+  const techCheckoutSection = document.getElementById("techCheckoutSection");
+  const combinedNotesSection = document.getElementById("combinedNotesSection");
+  const mainGenerateContainer = document.getElementById("mainGenerateContainer");
+  const customerLookupContainer = document.getElementById("customerLookupContainer");
+  const sapSearchContainer = document.getElementById("sapSearchContainer");
+  const customerLookupLink = document.getElementById("customerLookupLink");
+  const formTitleEl = document.getElementById("formTitle");
+  const generateMainBtn = document.getElementById("generateMainBtn");
+  const generateCheckoutBtn = document.getElementById("generateCheckoutBtn");
+  const generateCombinedNotesBtn = document.getElementById("generateCombinedNotesBtn");
+  const mainOutput = document.getElementById("mainOutput");
+  const checkoutOutput = document.getElementById("checkoutOutput");
+  const combinedNotesOutput = document.getElementById("combinedNotesOutput");
+  const toastEl = document.getElementById("toast");
+  const activeTemplateLabelSpan = document.getElementById("activeTemplateLabel");
+
+  // Ghost Spiel modal elements
+  const ghostModal = document.getElementById("ghostModal");
+  const ghostSpielBtn = document.getElementById("ghostSpielBtn");
+  const closeModalBtn = document.getElementById("closeModalBtn");
+  const closeModalFooterBtn = document.getElementById("closeModalFooterBtn");
+  const copyGhostSpielBtn = document.getElementById("copyGhostSpielBtn");
+  const ghostSpielTextarea = document.getElementById("ghostSpielText");
+
+  // SageVoice modal elements
+  const sagevoiceModal = document.getElementById("sagevoiceModal");
+  const sagevoiceBtn = document.getElementById("sagevoiceBtn");
+  const closeSagevoiceModalBtn = document.getElementById("closeSagevoiceModalBtn");
+  const closeSagevoiceFooterBtn = document.getElementById("closeSagevoiceFooterBtn");
+  const copySagevoiceBtn = document.getElementById("copySagevoiceBtn");
+  const sagevoiceTextarea = document.getElementById("sagevoiceText");
+
+  // Topology modal elements
+  const topologyModal = document.getElementById("topologyModal");
+  const topologyModalTitle = document.getElementById("topologyModalTitle");
+  const topologyImageWrap = document.getElementById("topologyImageWrap");
+  const closeTopologyModalBtn = document.getElementById("closeTopologyModalBtn");
+  const closeTopologyFooterBtn = document.getElementById("closeTopologyFooterBtn");
+  const pizzaRanchTopologyBtn = document.getElementById("pizzaRanchTopologyBtn");
+
+  // =============================================================
+  // UTILITY FUNCTIONS
+  // =============================================================
+  function showToast(msg = "✅ Copied to clipboard!") {
+    if (window.toastTimeout) clearTimeout(window.toastTimeout);
+    toastEl.textContent = msg;
+    toastEl.style.opacity = "1";
+    window.toastTimeout = setTimeout(() => { toastEl.style.opacity = "0"; }, 2000);
+  }
+
+  function escapeHtml(str) {
+    if (!str) return "";
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  function formatPhoneNumber(phone) {
+    if (!phone) return '';
+    const cleaned = phone.replace(/\D/g, '');
+    if (cleaned.length === 10) {
+      return `(${cleaned.slice(0,3)}) ${cleaned.slice(3,6)}-${cleaned.slice(6,10)}`;
+    }
+    return phone;
+  }
+
+  // =============================================================
+  // CUSTOMER LOOKUP
+  // =============================================================
+  function updateCustomerLookupLink() {
+    const tpl = TEMPLATES.customerlookup;
+    const streetEl = document.getElementById("field_street");
+    const zipEl = document.getElementById("field_zip");
+    if (streetEl && zipEl) {
+      const street = streetEl.value;
+      const zip = zipEl.value;
+      if (street && zip) {
+        const url = tpl.generateUrl({ street, zip });
+        customerLookupLink.href = url;
+        customerLookupLink.style.opacity = "1";
+        customerLookupLink.style.pointerEvents = "auto";
+      } else {
+        customerLookupLink.href = "#";
+        customerLookupLink.style.opacity = "0.5";
+        customerLookupLink.style.pointerEvents = "none";
+      }
+    }
+  }
+
+  // =============================================================
+  // MODAL FUNCTIONS
+  // =============================================================
+  function openGhostModal() { ghostModal.classList.add("active"); }
+  function closeGhostModal() { ghostModal.classList.remove("active"); }
+  function copyGhostSpiel() {
+    const textToCopy = ghostSpielTextarea.value;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(textToCopy).then(() => showToast("👻 Ghost Spiel copied to clipboard!"));
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = textToCopy;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("👻 Ghost Spiel copied!");
+    }
+  }
+
+  function openSagevoiceModal() { sagevoiceModal.classList.add("active"); }
+  function closeSagevoiceModal() { sagevoiceModal.classList.remove("active"); }
+  function copySagevoice() {
+    const textToCopy = sagevoiceTextarea.value;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(textToCopy).then(() => showToast("📞 SageVoice script copied to clipboard!"));
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = textToCopy;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("📞 SageVoice script copied!");
+    }
+  }
+
+  // ---- Topology image modal ----
+  function openTopologyModal(title, imageUrl) {
+    topologyModalTitle.textContent = title || 'Topology';
+    topologyImageWrap.innerHTML = '<div class="topology-image-fallback">Loading image…</div>';
+
+    const img = document.createElement('img');
+    img.alt = title || 'Topology image';
+    img.onload = () => {
+      topologyImageWrap.innerHTML = '';
+      topologyImageWrap.appendChild(img);
+    };
+    img.onerror = () => {
+      topologyImageWrap.innerHTML = '<div class="topology-image-fallback">⚠️ Could not load image from this link.<br><span style="font-size:0.7rem; opacity:0.8;">' + escapeHtml(imageUrl) + '</span></div>';
+    };
+    img.src = imageUrl;
+
+    topologyModal.classList.add("active");
+  }
+
+  function closeTopologyModal() { topologyModal.classList.remove("active"); }
+
+  // =============================================================
+  // CONTACT COPY
+  // =============================================================
+  function initContactCopy() {
+    const contactItems = document.querySelectorAll('.contact-item');
+    contactItems.forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const phoneNumber = item.getAttribute('data-number');
+        if (phoneNumber) {
+          navigator.clipboard.writeText(phoneNumber).then(() => {
+            const contactName = item.getAttribute('data-name') || 'Contact';
+            showToast(`📞 ${contactName}: ${phoneNumber} copied!`);
+          });
+        }
+      });
+    });
+  }
+
+  // =============================================================
+  // CONTACT CATEGORY COLLAPSE TOGGLES (Show / Hide)
+  // =============================================================
+  function initCategoryToggles() {
+    document.querySelectorAll('.category-toggle').forEach(btn => {
+      // Sync initial label/aria with the category's collapsed state
+      const targetId = btn.getAttribute('data-target');
+      const category = document.getElementById(targetId);
+      if (category) {
+        const isCollapsed = category.classList.contains('collapsed');
+        btn.textContent = isCollapsed ? 'Show' : 'Hide';
+        btn.setAttribute('aria-expanded', String(!isCollapsed));
+      }
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const cat = document.getElementById(targetId);
+        if (!cat) return;
+
+        const isCollapsed = cat.classList.toggle('collapsed');
+        btn.textContent = isCollapsed ? 'Show' : 'Hide';
+        btn.setAttribute('aria-expanded', String(!isCollapsed));
+      });
+    });
+  }
+
+  // =============================================================
+  // SYNC FUNCTIONS
+  // =============================================================
+  function syncFieldValuesFromDOM() {
+    const tpl = TEMPLATES[currentTemplateId];
+    if (!tpl) return;
+    
+    if (tpl.hasCheckoutFields) {
+      tpl.checkoutFields.forEach(f => {
+        const el = document.getElementById(`field_${f.key}`);
+        if (el) fieldValues[f.key] = el.value;
+      });
+    } else {
+      tpl.fields.forEach(f => {
+        const el = document.getElementById(`field_${f.key}`);
+        if (el) fieldValues[f.key] = el.value;
+      });
+    }
+    
+    if (tpl.hasAdditionalFields) {
+      tpl.additionalFields.forEach(f => {
+        const el = document.getElementById(`field_${f.key}`);
+        if (el) additionalValues[f.key] = el.value;
+      });
+    }
+    
+    if (tpl.hasWorkNotes && tpl.workNotesFields) {
+      tpl.workNotesFields.forEach(f => {
+        const el = document.getElementById(`field_${f.key}`);
+        if (el) workNotesValues[f.key] = el.value;
+      });
+    }
+    
+    const selectedNoc = document.querySelector('input[name="noc_option"]:checked');
+    if (selectedNoc) {
+      nocOption = selectedNoc.value;
+    }
+    
+    const nocRefEl = document.getElementById("noc_reference_input");
+    if (nocRefEl) nocValue = nocRefEl.value;
+    
+    const fiestaRefEl = document.getElementById("fiesta_reference_input");
+    if (fiestaRefEl) fiestaValue = fiestaRefEl.value;
+    
+    if (currentTemplateId === "techcheckout") {
+      const nocInputEl = document.getElementById("noc_text_input");
+      if (nocInputEl) nocValue = nocInputEl.value;
+    }
+    if (currentTemplateId === "techdispatchsow") {
+      const selectedRadio = document.querySelector(`input[name="sow_type_${currentTemplateId}"]:checked`);
+      if (selectedRadio) {
+        radioValues[currentTemplateId] = selectedRadio.value;
+      }
+      const subDropdownEl = document.getElementById(`subdropdown_${currentTemplateId}`);
+      if (subDropdownEl) subDropdownValues[currentTemplateId] = subDropdownEl.value;
+    }
+  }
+
+  // =============================================================
+  // RENDER FUNCTIONS
+  // =============================================================
+  function renderConditionals() {
+    conditionalContainer.innerHTML = "";
+    const tpl = TEMPLATES[currentTemplateId];
+    if (!tpl.hasConditionals || currentTemplateId !== "noodles") return;
+
+    const currentState = getCurrentConditionalState();
+    const div = document.createElement("div");
+    div.className = "conditional-section conditional-section-noodles";
+    div.innerHTML = `<div class="conditional-title">⚙️ Additional Settings for Noodles Email <span class="badge">Noodles</span></div><div class="checkbox-group" id="condCheckGroup"></div>`;
+    const group = div.querySelector("#condCheckGroup");
+    tpl.conditionalOptions.forEach(opt => {
+      const label = document.createElement("label");
+      label.className = "checkbox-option";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = currentState[opt.key] || false;
+      cb.addEventListener("change", (e) => {
+        conditionalStates[currentTemplateId][opt.key] = e.target.checked;
+      });
+      const span = document.createElement("span");
+      span.textContent = opt.label;
+      label.appendChild(cb);
+      label.appendChild(span);
+      group.appendChild(label);
+    });
+    conditionalContainer.appendChild(div);
+  }
+
+  function renderCheckoutConditionals() {
+    checkoutConditionalContainer.innerHTML = "";
+    const tpl = TEMPLATES[currentTemplateId];
+    if (!tpl.hasConditionals || currentTemplateId !== "techcheckout") return;
+
+    const div = document.createElement("div");
+    div.className = "conditional-section conditional-section-tech";
+    div.innerHTML = `<div class="conditional-title">⚙️ NOC Settings for Tech Checkout <span class="badge">NOC</span></div>
+      <div class="radio-group" id="checkoutNocRadioGroup">
+        <label class="radio-option">
+          <input type="radio" name="noc_option" value="none" checked onchange="toggleNocInputs()">
+          <span>None (No NOC acknowledgment)</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="noc_option" value="casey" onchange="toggleNocInputs()">
+          <span>Casey's NOC</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="noc_option" value="fiesta" onchange="toggleNocInputs()">
+          <span>Fiesta HD</span>
+        </label>
+      </div>
+      <div id="nocInputsContainer" style="margin-top:0.8rem;">
+        <div id="caseyNocInput" style="display:none;" class="input-group">
+          <label for="noc_reference_input">NOC Name</label>
+          <input type="text" id="noc_reference_input" placeholder="e.g., Agent Smith or Ticket#12345">
+        </div>
+        <div id="fiestaNocInput" style="display:none;" class="input-group">
+          <label for="fiesta_reference_input">Fiesta HD Name</label>
+          <input type="text" id="fiesta_reference_input" placeholder="e.g., Agent Smith or Ticket#12345">
+        </div>
+      </div>`;
+    checkoutConditionalContainer.appendChild(div);
+    
+    toggleNocInputs();
+    
+    document.querySelectorAll('input[name="noc_option"]').forEach(radio => {
+      radio.addEventListener('change', toggleNocInputs);
+    });
+  }
+
+  function toggleNocInputs() {
+    const selected = document.querySelector('input[name="noc_option"]:checked');
+    if (!selected) return;
+    
+    const caseyInput = document.getElementById('caseyNocInput');
+    const fiestaInput = document.getElementById('fiestaNocInput');
+    
+    if (selected.value === 'casey') {
+      caseyInput.style.display = 'block';
+      fiestaInput.style.display = 'none';
+    } else if (selected.value === 'fiesta') {
+      caseyInput.style.display = 'none';
+      fiestaInput.style.display = 'block';
+    } else {
+      caseyInput.style.display = 'none';
+      fiestaInput.style.display = 'none';
+    }
+  }
+
+  function renderCheckoutStepsBuilder() {
+    checkoutStepsContainer.innerHTML = "";
+    const tpl = TEMPLATES[currentTemplateId];
+    if (!tpl.hasStepsBuilder || currentTemplateId !== "techcheckout") return;
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "steps-list-area";
+    wrapper.innerHTML = `<div class="steps-header"><span>🔧 Fix Info Steps (each line gets a bullet point)</span><span style="font-size:0.7rem;">Add each step individually</span></div>
+      <div class="steps-control">
+        <div class="step-input-group">
+          <input type="text" id="checkoutNewStepInput" placeholder="e.g., Replaced power supply, tested voltages">
+        </div>
+        <button id="checkoutAddStepBtn" class="add-step-btn">+ Add Step</button>
+      </div>
+      <ul class="steps-list" id="checkoutStepsListUl"></ul>`;
+    checkoutStepsContainer.appendChild(wrapper);
+
+    const stepsUl = wrapper.querySelector("#checkoutStepsListUl");
+    const refreshStepsList = () => {
+      stepsUl.innerHTML = "";
+      techSteps.forEach((step, idx) => {
+        const li = document.createElement("li");
+        li.className = "step-item";
+        li.innerHTML = `<span class="step-text">${escapeHtml(step)}</span><button class="remove-step" data-idx="${idx}">✖</button>`;
+        stepsUl.appendChild(li);
+      });
+      document.querySelectorAll("#checkoutStepsListUl .remove-step").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const idx = parseInt(btn.getAttribute("data-idx"));
+          if (!isNaN(idx)) { techSteps.splice(idx, 1); refreshStepsList(); }
+        });
+      });
+    };
+
+    const addStep = () => {
+      const inp = document.getElementById("checkoutNewStepInput");
+      if (inp && inp.value.trim() !== "") {
+        techSteps.push(inp.value.trim());
+        inp.value = "";
+        refreshStepsList();
+      }
+    };
+    const addBtn = document.getElementById("checkoutAddStepBtn");
+    if (addBtn) addBtn.addEventListener("click", addStep);
+    const stepInput = document.getElementById("checkoutNewStepInput");
+    if (stepInput) stepInput.addEventListener("keypress", (e) => { if (e.key === "Enter") { e.preventDefault(); addStep(); } });
+    refreshStepsList();
+  }
+
+  function renderCheckoutFields() {
+    const tpl = TEMPLATES[currentTemplateId];
+    if (!tpl.hasCheckoutFields || !tpl.checkoutFields) {
+      techCheckoutSection.classList.remove('visible');
+      return;
+    }
+
+    techCheckoutSection.classList.add('visible');
+    if (sapSearchContainer) {
+      sapSearchContainer.style.display = tpl.hasSapSearch ? 'block' : 'none';
+    }
+    
+    checkoutFieldsContainer.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+    
+    tpl.checkoutFields.forEach(f => {
+      const group = document.createElement("div");
+      group.className = "input-group";
+      group.innerHTML = `<label>${f.label}${f.required ? " *" : ""}</label><input type="text" id="field_${f.key}" placeholder="${f.placeholder}" value="${escapeHtml(fieldValues[f.key] || "")}">`;
+      fragment.appendChild(group);
+      
+      const el = document.getElementById(`field_${f.key}`);
+      if (el) {
+        el.addEventListener("input", (e) => { 
+          fieldValues[f.key] = e.target.value;
+        });
+      }
+    });
+    
+    checkoutFieldsContainer.appendChild(fragment);
+    renderCheckoutConditionals();
+    renderCheckoutStepsBuilder();
+  }
+
+  function renderCombinedNotesFields() {
+    const tpl = TEMPLATES[currentTemplateId];
+    if (!tpl.hasAdditionalFields || !tpl.workNotesFields) {
+      combinedNotesSection.classList.remove('visible');
+      return;
+    }
+    
+    const techValue = additionalValues.tech || '';
+    const tcbValue = additionalValues.tcb || '';
+    const approValue = additionalValues.appro || '';
+    const departureValue = workNotesValues.departureTime || '';
+    
+    combinedNotesSection.classList.add('visible');
+    
+    additionalFieldsContainer.innerHTML = "";
+    const addFragment = document.createDocumentFragment();
+    tpl.additionalFields.forEach(f => {
+      const group = document.createElement("div");
+      group.className = "input-group";
+      const required = f.required ? ' *' : ' (optional)';
+      let value = '';
+      if (f.key === 'tech') value = techValue;
+      else if (f.key === 'tcb') value = tcbValue;
+      else if (f.key === 'appro') value = approValue;
+      group.innerHTML = `<label>${f.label}${required}</label><input type="text" id="field_${f.key}" placeholder="${f.placeholder}" value="${escapeHtml(value)}">`;
+      addFragment.appendChild(group);
+      
+      const el = document.getElementById(`field_${f.key}`);
+      if (el) {
+        el.addEventListener("input", (e) => { 
+          additionalValues[f.key] = e.target.value;
+        });
+      }
+    });
+    additionalFieldsContainer.appendChild(addFragment);
+    
+    workNotesFieldsContainer.innerHTML = "";
+    const workFragment = document.createDocumentFragment();
+    
+    const timeGroup = document.createElement("div");
+    timeGroup.className = "input-group";
+    timeGroup.innerHTML = `
+      <label>Departure Time *</label>
+      <input type="text" id="field_departureTime" placeholder="e.g., 2:30 PM EST" value="${escapeHtml(departureValue)}">
+    `;
+    workFragment.appendChild(timeGroup);
+    
+    workNotesFieldsContainer.appendChild(workFragment);
+    
+    const timeInput = document.getElementById('field_departureTime');
+    if (timeInput) {
+      timeInput.addEventListener('input', (e) => {
+        workNotesValues.departureTime = e.target.value;
+      });
+    }
+  }
+
+  function renderSubDropdown(templateId) {
+    const tpl = TEMPLATES[templateId];
+    if (!tpl || !tpl.hasSubDropdown) return;
+    
+    const group = document.getElementById(`subdropdown_group_${templateId}`);
+    if (!group) return;
+    
+    const currentRadio = radioValues[templateId] || 'casey';
+    const subOptions = tpl.subDropdownOptions[currentRadio] || tpl.subDropdownOptions.casey;
+    
+    let defaultSubValue = 'na';
+    const currentSubValue = subDropdownValues[templateId] || defaultSubValue;
+    const isValid = subOptions.some(opt => opt.value === currentSubValue);
+    const finalValue = isValid ? currentSubValue : defaultSubValue;
+    
+    let subOptionsHTML = subOptions.map(opt => 
+      `<option value="${opt.value}" ${finalValue === opt.value ? 'selected' : ''}>${opt.label}</option>`
+    ).join('');
+    
+    group.innerHTML = `<label>WM Template <span style="color:#e74c3c;">*</span></label>
+      <select id="subdropdown_${templateId}">
+        ${subOptionsHTML}
+      </select>`;
+    
+    const subDropdownEl = document.getElementById(`subdropdown_${templateId}`);
+    if (subDropdownEl) {
+      subDropdownValues[templateId] = finalValue;
+      subDropdownEl.addEventListener("change", (e) => {
+        subDropdownValues[templateId] = e.target.value;
+      });
+    }
+  }
+
+  function renderInputFields() {
+    const tpl = TEMPLATES[currentTemplateId];
+    if (!tpl) return;
+    formTitleEl.textContent = `${tpl.name} details`;
+    activeTemplateLabelSpan.textContent = tpl.name;
+    inputFieldsContainer.innerHTML = "";
+    
+    if (currentTemplateId === "customerlookup") {
+      mainGenerateContainer.style.display = 'none';
+      customerLookupContainer.style.display = 'block';
+      tpl.fields.forEach(f => {
+        const group = document.createElement("div");
+        group.className = "input-group";
+        group.innerHTML = `<label>${f.label}${f.required ? " *" : ""}</label><input type="text" id="field_${f.key}" placeholder="${f.placeholder}" value="${escapeHtml(fieldValues[f.key] || "")}">`;
+        inputFieldsContainer.appendChild(group);
+        document.getElementById(`field_${f.key}`)?.addEventListener("input", (e) => { 
+          fieldValues[f.key] = e.target.value;
+          updateCustomerLookupLink();
+        });
+      });
+      setTimeout(updateCustomerLookupLink, 100);
+    } else if (currentTemplateId === "techcheckout") {
+      mainGenerateContainer.style.display = 'none';
+      customerLookupContainer.style.display = 'none';
+    } else {
+      mainGenerateContainer.style.display = 'block';
+      customerLookupContainer.style.display = 'none';
+      if (!tpl.hasCheckoutFields) {
+        if (tpl.hasRadio && tpl.radioOptions) {
+          const group = document.createElement("div");
+          group.className = "input-group";
+          
+          let radioHTML = `<label>SOW Type <span style="color:#e74c3c;">*</span></label><div class="radio-group">`;
+          const currentRadio = radioValues[currentTemplateId] || 'casey';
+          
+          tpl.radioOptions.forEach(opt => {
+            const checked = currentRadio === opt.value ? 'checked' : '';
+            radioHTML += `
+              <label class="radio-option">
+                <input type="radio" name="sow_type_${currentTemplateId}" value="${opt.value}" ${checked} onchange="updateSubDropdown('${currentTemplateId}')">
+                <span>${opt.label}</span>
+              </label>
+            `;
+          });
+          radioHTML += `</div>`;
+          group.innerHTML = radioHTML;
+          inputFieldsContainer.appendChild(group);
+          
+          document.querySelectorAll(`input[name="sow_type_${currentTemplateId}"]`).forEach(radio => {
+            radio.addEventListener("change", (e) => {
+              radioValues[currentTemplateId] = e.target.value;
+              renderSubDropdown(currentTemplateId);
+            });
+          });
+        }
+        
+        if (tpl.hasSubDropdown) {
+          const group = document.createElement("div");
+          group.className = "input-group";
+          group.id = `subdropdown_group_${currentTemplateId}`;
+          
+          const currentRadio = radioValues[currentTemplateId] || 'casey';
+          const subOptions = tpl.subDropdownOptions[currentRadio] || tpl.subDropdownOptions.casey;
+          
+          let defaultSubValue = 'na';
+          let subOptionsHTML = subOptions.map(opt => 
+            `<option value="${opt.value}" ${defaultSubValue === opt.value ? 'selected' : ''}>${opt.label}</option>`
+          ).join('');
+          
+          group.innerHTML = `<label>WM Template <span style="color:#e74c3c;">*</span></label>
+            <select id="subdropdown_${currentTemplateId}">
+              ${subOptionsHTML}
+            </select>`;
+          inputFieldsContainer.appendChild(group);
+          
+          const subDropdownEl = document.getElementById(`subdropdown_${currentTemplateId}`);
+          if (subDropdownEl) {
+            subDropdownValues[currentTemplateId] = defaultSubValue;
+            subDropdownEl.addEventListener("change", (e) => {
+              subDropdownValues[currentTemplateId] = e.target.value;
+            });
+          }
+        }
+        
+        tpl.fields.forEach(f => {
+          const group = document.createElement("div");
+          group.className = "input-group";
+          let inputHTML = '';
+          if (f.type === 'textarea') {
+            inputHTML = `<textarea id="field_${f.key}" placeholder="${f.placeholder}" rows="4">${escapeHtml(fieldValues[f.key] || "")}</textarea>`;
+          } else {
+            inputHTML = `<input type="text" id="field_${f.key}" placeholder="${f.placeholder}" value="${escapeHtml(fieldValues[f.key] || "")}">`;
+          }
+          group.innerHTML = `<label>${f.label}${f.required ? " *" : ""}</label>${inputHTML}`;
+          inputFieldsContainer.appendChild(group);
+          document.getElementById(`field_${f.key}`)?.addEventListener("input", (e) => { 
+            fieldValues[f.key] = e.target.value;
+          });
+        });
+      }
+    }
+    
+    if (currentTemplateId === "noodles") {
+      renderConditionals();
+    } else {
+      conditionalContainer.innerHTML = "";
+    }
+    if (currentTemplateId !== "techcheckout") {
+      stepsBuilderContainer.innerHTML = "";
+    }
+    
+    renderCheckoutFields();
+    renderCombinedNotesFields();
+    
+    mainOutput.innerHTML = '';
+    checkoutOutput.innerHTML = '';
+    combinedNotesOutput.innerHTML = '';
+  }
+
+  window.toggleNocInputs = toggleNocInputs;
+  window.updateSubDropdown = function(templateId) {
+    renderSubDropdown(templateId);
+  };
+
+  // =============================================================
+  // GENERATE FUNCTIONS
+  // =============================================================
+  function generateMainOutput() {
+    const tpl = TEMPLATES[currentTemplateId];
+    if (!tpl.hasMainGenerate) return;
+    syncFieldValuesFromDOM();
+
+    const missing = tpl.fields.filter(f => f.required && (!fieldValues[f.key] || fieldValues[f.key].trim() === "")).map(f => f.label);
+    
+    if (tpl.hasRadio) {
+      const radioVal = radioValues[currentTemplateId] || '';
+      if (!radioVal) {
+        missing.push('SOW Type');
+      }
+    }
+    
+    if (tpl.hasSubDropdown) {
+      const subDropdownVal = subDropdownValues[currentTemplateId] || '';
+      if (!subDropdownVal) {
+        missing.push('WM Template');
+      }
+    }
+    
+    if (missing.length) {
+      mainOutput.innerHTML = `<div style="color:#c05a2c; padding:0.5rem;">⚠️ Missing: ${missing.join(", ")}</div>`;
+      return;
+    }
+
+    let output;
+    if (currentTemplateId === "isp") {
+      output = tpl.generateOutput(fieldValues);
+    } else if (currentTemplateId === "noodles") {
+      const currentState = getCurrentConditionalState();
+      output = tpl.generateOutput(fieldValues, currentState);
+    } else if (currentTemplateId === "techdispatchsow") {
+      const radioVal = radioValues[currentTemplateId] || 'casey';
+      const subDropdownVal = subDropdownValues[currentTemplateId] || 'na';
+      output = tpl.generateOutput(fieldValues, radioVal, subDropdownVal);
+    } else if (currentTemplateId === "oosreason") {
+      output = tpl.generateOutput(fieldValues);
+    }
+
+    mainOutput.innerHTML = `<div class="template-output" style="border:1px solid var(--border-light); border-radius:0.75rem; margin-top:0.5rem;">${output.replace(/\n/g, '<br>')}</div>`;
+    
+    const copyMainBtn = document.createElement('button');
+    copyMainBtn.className = 'copy-btn';
+    copyMainBtn.textContent = '📋 Copy';
+    copyMainBtn.style.marginTop = '0.5rem';
+    copyMainBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(output).then(() => showToast("📋 Template copied!"));
+    });
+    mainOutput.appendChild(copyMainBtn);
+
+    showWaterNotification(currentTemplateId);
+  }
+
+  function generateCheckoutDetails() {
+    const tpl = TEMPLATES[currentTemplateId];
+    if (!tpl.hasCheckoutFields) return;
+    syncFieldValuesFromDOM();
+
+    const missing = tpl.checkoutFields.filter(f => f.required && (!fieldValues[f.key] || fieldValues[f.key].trim() === "")).map(f => f.label);
+    if (missing.length) {
+      checkoutOutput.innerHTML = `<div style="color:#c05a2c; padding:0.5rem;">⚠️ Missing: ${missing.join(", ")}</div>`;
+      return;
+    }
+
+    const output = tpl.getCheckoutOutput(fieldValues, techSteps, nocOption, nocValue, fiestaValue);
+    checkoutOutput.innerHTML = `<div class="template-output" style="border:1px solid var(--border-light); border-radius:0.75rem; margin-top:0.5rem;">${escapeHtml(output).replace(/\n/g, '<br>')}</div>`;
+    
+    const copyCheckoutBtn = document.createElement('button');
+    copyCheckoutBtn.className = 'copy-btn';
+    copyCheckoutBtn.textContent = '📋 Copy';
+    copyCheckoutBtn.style.marginTop = '0.5rem';
+    copyCheckoutBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(output).then(() => showToast("📋 Checkout details copied!"));
+    });
+    checkoutOutput.appendChild(copyCheckoutBtn);
+
+    showWaterNotification('techcheckout');
+  }
+
+  function generateCombinedNotes() {
+    const tpl = TEMPLATES[currentTemplateId];
+    if (!tpl.hasAdditionalFields || !tpl.workNotesFields) return;
+    syncFieldValuesFromDOM();
+
+    const output = tpl.getCombinedNotesOutput(fieldValues, additionalValues, techSteps, nocOption, nocValue, fiestaValue, workNotesValues.departureTime);
+    combinedNotesOutput.innerHTML = `<div class="template-output" style="border:1px solid var(--border-light); border-radius:0.75rem; margin-top:0.5rem;">${escapeHtml(output).replace(/\n/g, '<br>')}</div>`;
+    
+    const copyCombinedBtn = document.createElement('button');
+    copyCombinedBtn.className = 'copy-btn';
+    copyCombinedBtn.textContent = '📋 Copy';
+    copyCombinedBtn.style.marginTop = '0.5rem';
+    copyCombinedBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(output).then(() => showToast("📋 Combined notes copied!"));
+    });
+    combinedNotesOutput.appendChild(copyCombinedBtn);
+
+    showWaterNotification('combinedNotes');
+  }
+
+  // =============================================================
+  // TEMPLATE SWITCHING
+  // =============================================================
+  function renderTemplateButtons() {
+    templateButtonsContainer.innerHTML = "";
+    Object.keys(TEMPLATES).forEach(id => {
+      const tpl = TEMPLATES[id];
+      const btn = document.createElement("button");
+      btn.className = `template-btn ${id === currentTemplateId ? 'active' : ''}`;
+      btn.textContent = tpl.name;
+      btn.dataset.templateId = id;
+      btn.addEventListener("click", () => {
+        currentTemplateId = id;
+        document.querySelectorAll('.template-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.templateId === id);
+        });
+        renderInputFields();
+      });
+      templateButtonsContainer.appendChild(btn);
+    });
+  }
+
+  // =============================================================
+  // EVENT LISTENERS
+  // =============================================================
+  generateMainBtn.addEventListener("click", generateMainOutput);
+  generateCheckoutBtn.addEventListener("click", generateCheckoutDetails);
+  generateCombinedNotesBtn.addEventListener("click", generateCombinedNotes);
+
+  ghostSpielBtn.addEventListener("click", openGhostModal);
+  closeModalBtn.addEventListener("click", closeGhostModal);
+  closeModalFooterBtn.addEventListener("click", closeGhostModal);
+  copyGhostSpielBtn.addEventListener("click", copyGhostSpiel);
+
+  sagevoiceBtn.addEventListener("click", openSagevoiceModal);
+  closeSagevoiceModalBtn.addEventListener("click", closeSagevoiceModal);
+  closeSagevoiceFooterBtn.addEventListener("click", closeSagevoiceModal);
+  copySagevoiceBtn.addEventListener("click", copySagevoice);
+
+  // Close modals on overlay click
+  ghostModal.addEventListener("click", (e) => {
+    if (e.target === ghostModal) closeGhostModal();
+  });
+  sagevoiceModal.addEventListener("click", (e) => {
+    if (e.target === sagevoiceModal) closeSagevoiceModal();
+  });
+  topologyModal.addEventListener("click", (e) => {
+    if (e.target === topologyModal) closeTopologyModal();
+  });
+
+  // Topology buttons
+  pizzaRanchTopologyBtn.addEventListener("click", () => {
+    openTopologyModal("Pizza Ranch", pizzaRanchTopologyBtn.getAttribute("data-image"));
+  });
+  closeTopologyModalBtn.addEventListener("click", closeTopologyModal);
+  closeTopologyFooterBtn.addEventListener("click", closeTopologyModal);
+
+  // =============================================================
+  // INIT
+  // =============================================================
+  initContactCopy();
+  initCategoryToggles();
+  renderTemplateButtons();
+  renderInputFields();
+</script>
+</body>
+</html>
