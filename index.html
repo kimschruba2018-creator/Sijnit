@@ -64,8 +64,8 @@
       --color-fiesta-hover: #a0522d;
       --color-oos: #c0392b;
       --color-oos-hover: #e74c3c;
-      --color-topology: #2a7a6f;
-      --color-topology-hover: #379a8c;
+      --color-topology: #5b4b8a;
+      --color-topology-hover: #7a66b0;
     }
 
     /* ===== DARK MODE ===== */
@@ -119,8 +119,8 @@
       --color-fiesta-hover: #d2a679;
       --color-oos: #e74c3c;
       --color-oos-hover: #ff6b6b;
-      --color-topology: #379a8c;
-      --color-topology-hover: #4ab8a8;
+      --color-topology: #8a7ab8;
+      --color-topology-hover: #a99ad6;
     }
 
     body {
@@ -196,7 +196,6 @@
       margin-bottom: 0.6rem;
     }
 
-    /* === Contact category header + wide Show/Hide toggle === */
     .category-header {
       display: flex;
       align-items: center;
@@ -286,7 +285,7 @@
       transform: scale(0.99);
     }
 
-    /* Topology section buttons */
+    /* Topology section buttons — restyled (indigo/violet) */
     .topology-btn {
       width: 100%;
       background: linear-gradient(135deg, var(--color-topology) 0%, var(--color-topology-hover) 100%);
@@ -302,16 +301,16 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      box-shadow: 0 2px 8px rgba(42, 122, 111, 0.3);
+      box-shadow: 0 2px 8px rgba(91, 75, 138, 0.35);
       margin-top: 0.45rem;
     }
 
     .topology-btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(42, 122, 111, 0.45);
+      box-shadow: 0 4px 14px rgba(91, 75, 138, 0.5);
     }
 
-    /* Sidebar Buttons - Ghost, SageVoice, Dark Mode */
+    /* Sidebar Buttons */
     .sidebar-btn {
       color: white;
       border: none;
@@ -330,51 +329,16 @@
       gap: 8px;
     }
 
-    .ghost-spiel-btn {
-      background: var(--color-ghost);
-    }
-
-    .ghost-spiel-btn:hover {
-      background: var(--color-ghost-hover);
-      transform: translateY(-1px);
-    }
-
-    .sagevoice-btn {
-      background: var(--color-sage);
-    }
-
-    .sagevoice-btn:hover {
-      background: var(--color-sage-hover);
-      transform: translateY(-1px);
-    }
-
-    .dark-mode-btn {
-      background: var(--color-dark-btn);
-      color: var(--color-dark-btn-text);
-    }
-
-    .dark-mode-btn:hover {
-      background: var(--color-dark-btn-hover);
-      transform: translateY(-1px);
-    }
-
-    /* Water tracker toggle button */
-    .water-tracker-btn {
-      background: #0a7a9c;
-    }
-
-    .water-tracker-btn:hover {
-      background: #1a9aba;
-      transform: translateY(-1px);
-    }
-
-    .water-tracker-btn.off {
-      background: #5a6a75;
-    }
-
-    .water-tracker-btn.off:hover {
-      background: #6a7a85;
-    }
+    .ghost-spiel-btn { background: var(--color-ghost); }
+    .ghost-spiel-btn:hover { background: var(--color-ghost-hover); transform: translateY(-1px); }
+    .sagevoice-btn { background: var(--color-sage); }
+    .sagevoice-btn:hover { background: var(--color-sage-hover); transform: translateY(-1px); }
+    .dark-mode-btn { background: var(--color-dark-btn); color: var(--color-dark-btn-text); }
+    .dark-mode-btn:hover { background: var(--color-dark-btn-hover); transform: translateY(-1px); }
+    .water-tracker-btn { background: #0a7a9c; }
+    .water-tracker-btn:hover { background: #1a9aba; transform: translateY(-1px); }
+    .water-tracker-btn.off { background: #5a6a75; }
+    .water-tracker-btn.off:hover { background: #6a7a85; }
 
     .contact-note {
       font-size: 0.7rem;
@@ -431,15 +395,9 @@
       justify-content: space-between;
       align-items: center;
     }
-    .modal-header.ghost {
-      background: var(--color-ghost);
-    }
-    .modal-header.sagevoice {
-      background: var(--color-sage);
-    }
-    .modal-header.topology {
-      background: var(--color-topology);
-    }
+    .modal-header.ghost { background: var(--color-ghost); }
+    .modal-header.sagevoice { background: var(--color-sage); }
+    .modal-header.topology { background: var(--color-topology); }
     .modal-header h3 {
       font-weight: 600;
       font-size: 1.2rem;
@@ -455,9 +413,7 @@
       cursor: pointer;
       line-height: 1;
     }
-    .modal-body {
-      padding: 1.5rem;
-    }
+    .modal-body { padding: 1.5rem; }
     .modal-body textarea {
       width: 100%;
       padding: 1rem;
@@ -485,24 +441,12 @@
       cursor: pointer;
       transition: 0.2s;
     }
-    .copy-script-btn {
-      background: var(--color-green);
-      color: white;
-    }
-    .copy-script-btn:hover {
-      background: var(--color-green-hover);
-    }
-    .close-modal-btn {
-      background: var(--border-input);
-      color: var(--text-primary);
-    }
-    .close-modal-btn:hover {
-      background: var(--border-light);
-    }
+    .copy-script-btn { background: var(--color-green); color: white; }
+    .copy-script-btn:hover { background: var(--color-green-hover); }
+    .close-modal-btn { background: var(--border-input); color: var(--text-primary); }
+    .close-modal-btn:hover { background: var(--border-light); }
 
-    /* =============================================================
-       TOPOLOGY IMAGE VIEWER: fit + zoom (wheel) + pan (drag)
-       ============================================================= */
+    /* TOPOLOGY IMAGE VIEWER: fit + zoom (wheel) + pan (drag) */
     .topology-image-wrap {
       position: relative;
       display: flex;
@@ -518,11 +462,7 @@
       cursor: grab;
       user-select: none;
     }
-
-    .topology-image-wrap.dragging {
-      cursor: grabbing;
-    }
-
+    .topology-image-wrap.dragging { cursor: grabbing; }
     .topology-image-wrap img {
       max-width: 100%;
       max-height: 100%;
@@ -536,7 +476,6 @@
       pointer-events: none;
       user-select: none;
     }
-
     .topology-image-fallback {
       font-size: 0.8rem;
       color: var(--text-muted);
@@ -544,7 +483,6 @@
       padding: 1rem;
       line-height: 1.5;
     }
-
     .topology-viewer-hint {
       font-size: 0.7rem;
       margin-top: 8px;
@@ -555,7 +493,6 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-
     .topology-viewer-hint button {
       background: var(--bg-input);
       border: 1px solid var(--border-input);
@@ -566,7 +503,6 @@
       font-weight: 700;
       cursor: pointer;
     }
-
     .topology-viewer-hint button:hover {
       border-color: var(--color-blue);
       color: var(--color-blue);
@@ -606,9 +542,7 @@
       opacity: 0.8;
     }
 
-    .main-content {
-      padding: 1.8rem;
-    }
+    .main-content { padding: 1.8rem; }
 
     .selector-section {
       background: var(--bg-input);
@@ -712,10 +646,7 @@
       font-family: inherit;
     }
 
-    .input-group textarea {
-      resize: vertical;
-      min-height: 90px;
-    }
+    .input-group textarea { resize: vertical; min-height: 90px; }
 
     .input-group input:focus,
     .input-group textarea:focus,
@@ -725,7 +656,6 @@
       box-shadow: 0 0 0 3px rgba(59, 143, 194, 0.2);
     }
 
-    /* Radio button group styles */
     .radio-group {
       display: flex;
       gap: 1.5rem;
@@ -751,13 +681,8 @@
       margin: 0;
     }
 
-    .radio-option input[type="radio"]:checked + span {
-      color: var(--color-blue);
-    }
-
-    .radio-option span {
-      font-weight: 600;
-    }
+    .radio-option input[type="radio"]:checked + span { color: var(--color-blue); }
+    .radio-option span { font-weight: 600; }
 
     .conditional-section {
       background: var(--bg-conditional);
@@ -787,29 +712,12 @@
       letter-spacing: 0.5px;
     }
 
-    .conditional-section-noodles {
-      border-left-color: var(--color-orange);
-    }
-
-    .conditional-section-noodles .conditional-title {
-      color: var(--color-orange);
-    }
-
-    .conditional-section-noodles .conditional-title .badge {
-      background: var(--color-orange);
-    }
-
-    .conditional-section-tech {
-      border-left-color: var(--color-private);
-    }
-
-    .conditional-section-tech .conditional-title {
-      color: var(--color-private);
-    }
-
-    .conditional-section-tech .conditional-title .badge {
-      background: var(--color-private);
-    }
+    .conditional-section-noodles { border-left-color: var(--color-orange); }
+    .conditional-section-noodles .conditional-title { color: var(--color-orange); }
+    .conditional-section-noodles .conditional-title .badge { background: var(--color-orange); }
+    .conditional-section-tech { border-left-color: var(--color-private); }
+    .conditional-section-tech .conditional-title { color: var(--color-private); }
+    .conditional-section-tech .conditional-title .badge { background: var(--color-private); }
 
     .checkbox-group {
       display: flex;
@@ -888,23 +796,11 @@
       transition: 0.2s;
     }
 
-    .add-step-btn:hover {
-      background: #c48b1a;
-      transform: translateY(-1px);
-    }
+    .add-step-btn:hover { background: #c48b1a; transform: translateY(-1px); }
+    body.dark .add-step-btn { color: #1f2f3a; }
+    body.dark .add-step-btn:hover { background: #f5d84a; }
 
-    body.dark .add-step-btn {
-      color: #1f2f3a;
-    }
-
-    body.dark .add-step-btn:hover {
-      background: #f5d84a;
-    }
-
-    .steps-list {
-      margin-top: 10px;
-      list-style: none;
-    }
+    .steps-list { margin-top: 10px; list-style: none; }
 
     .step-item {
       background: var(--bg-card);
@@ -941,9 +837,7 @@
       font-weight: bold;
     }
 
-    .remove-step:hover {
-      color: #c0392b;
-    }
+    .remove-step:hover { color: #c0392b; }
 
     .btn-generate {
       background: linear-gradient(135deg, var(--color-green) 0%, #2a8a57 100%);
@@ -969,9 +863,7 @@
       background: linear-gradient(135deg, #2a8a57 0%, #36a86a 100%);
     }
 
-    .btn-generate:active {
-      transform: translateY(0);
-    }
+    .btn-generate:active { transform: translateY(0); }
 
     .btn-generate-full {
       background: linear-gradient(135deg, #0f2b3d 0%, #1a4c6e 100%);
@@ -1053,14 +945,9 @@
       align-items: center;
     }
 
-    .btn-container .btn-generate {
-      margin-top: 0;
-    }
+    .btn-container .btn-generate { margin-top: 0; }
 
-    .section-output {
-      margin-top: 0.5rem;
-      width: 100%;
-    }
+    .section-output { margin-top: 0.5rem; width: 100%; }
 
     .section-output .template-output {
       border-radius: 0.75rem;
@@ -1163,9 +1050,7 @@
       padding-top: 1rem;
     }
 
-    .tech-checkout-section.visible {
-      display: block;
-    }
+    .tech-checkout-section.visible { display: block; }
 
     .tech-checkout-section .section-title {
       font-weight: 600;
@@ -1184,9 +1069,7 @@
       padding-top: 1rem;
     }
 
-    .tech-checkout-additional.visible {
-      display: block;
-    }
+    .tech-checkout-additional.visible { display: block; }
 
     .tech-checkout-additional .section-title {
       font-weight: 600;
@@ -1258,7 +1141,6 @@
       border-bottom-right-radius: 0;
     }
 
-    /* Combined Notes Section */
     .combined-notes-section {
       display: none;
       margin-top: 1rem;
@@ -1269,9 +1151,7 @@
       position: relative;
     }
 
-    .combined-notes-section.visible {
-      display: block;
-    }
+    .combined-notes-section.visible { display: block; }
 
     .combined-notes-section .section-title {
       font-weight: 700;
@@ -1288,14 +1168,8 @@
       font-size: 1rem;
     }
 
-    .combined-notes-section .input-group label {
-      color: var(--text-secondary);
-    }
-
-    .combined-notes-section .input-group input {
-      border-color: var(--border-input);
-    }
-
+    .combined-notes-section .input-group label { color: var(--text-secondary); }
+    .combined-notes-section .input-group input { border-color: var(--border-input); }
     .combined-notes-section .input-group input:focus {
       border-color: var(--color-blue);
       box-shadow: 0 0 0 3px rgba(59, 143, 194, 0.2);
@@ -1315,25 +1189,12 @@
       margin-top: 0.5rem;
     }
 
-    .combined-output .placeholder-message {
-      color: var(--text-muted);
-    }
+    .combined-output .placeholder-message { color: var(--text-muted); }
 
-    .checkout-output {
-      margin-top: 0.5rem;
-    }
-
-    .main-generate-container {
-      margin-top: 1rem;
-    }
-
-    .checkout-conditional-wrapper {
-      margin-top: 0.5rem;
-    }
-
-    .checkout-steps-wrapper {
-      margin-top: 0.5rem;
-    }
+    .checkout-output { margin-top: 0.5rem; }
+    .main-generate-container { margin-top: 1rem; }
+    .checkout-conditional-wrapper { margin-top: 0.5rem; }
+    .checkout-steps-wrapper { margin-top: 0.5rem; }
 
     .fixed-footer {
       position: fixed;
@@ -1363,22 +1224,14 @@
       font-size: 0.8rem;
     }
 
-    .fixed-footer .highlight {
-      color: var(--color-blue);
-      font-weight: 600;
-    }
-
-    .fixed-footer .divider {
-      opacity: 0.3;
-      user-select: none;
-    }
+    .fixed-footer .highlight { color: var(--color-blue); font-weight: 600; }
+    .fixed-footer .divider { opacity: 0.3; user-select: none; }
 
     @keyframes pulse {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.2); }
     }
 
-    /* Customer Lookup specific styles */
     .lookup-button-container {
       display: flex;
       flex-direction: column;
@@ -1428,7 +1281,6 @@
       margin-top: 0.2rem;
     }
 
-    /* ServiceNow Task Search styles - Auto-detect version */
     .sap-search-container {
       background: var(--bg-sap);
       border-radius: 0.75rem;
@@ -1467,23 +1319,10 @@
       font-size: 0.65rem;
     }
 
-    .detected-badge.sap {
-      background: var(--color-detected-sap);
-      color: #1f2f3a;
-    }
-
-    .detected-badge.wm {
-      background: var(--color-detected-wm);
-      color: white;
-    }
-
-    body.dark .detected-badge.sap {
-      color: #1f2f3a;
-    }
-
-    body.dark .detected-badge.wm {
-      color: #1f2f3a;
-    }
+    .detected-badge.sap { background: var(--color-detected-sap); color: #1f2f3a; }
+    .detected-badge.wm { background: var(--color-detected-wm); color: white; }
+    body.dark .detected-badge.sap { color: #1f2f3a; }
+    body.dark .detected-badge.wm { color: #1f2f3a; }
 
     .search-input-row {
       display: flex;
@@ -1541,9 +1380,6 @@
       margin-top: 0.2rem;
     }
 
-    /* =============================================================
-       WATER CONSUMPTION NOTIFICATION
-       ============================================================= */
     .water-notification {
       position: fixed;
       bottom: 70px;
@@ -1595,56 +1431,21 @@
       box-shadow: 0 8px 24px -6px rgba(42, 186, 218, 0.3);
     }
 
-    body.dark .water-notification .water-amount {
-      color: #2abada;
-    }
+    body.dark .water-notification .water-amount { color: #2abada; }
 
     @media (max-width: 900px) {
-      body {
-        padding: 1rem 1rem 4rem 1rem;
-      }
-      .dashboard {
-        flex-direction: column;
-      }
-      .contact-sidebar {
-        position: static;
-        width: 100%;
-        order: 2;
-      }
-      .main-area {
-        order: 1;
-      }
-      .main-content {
-        padding: 1rem;
-      }
-      .fixed-footer {
-        font-size: 0.6rem;
-        padding: 0.4rem 0.8rem;
-        gap: 0.4rem;
-      }
-      .search-input-row {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .search-btn-single {
-        width: 100%;
-      }
-      .radio-group {
-        gap: 0.8rem;
-      }
-      .water-notification {
-        right: 12px;
-        bottom: 60px;
-        font-size: 0.75rem;
-      }
-      .modal-container.topology-modal {
-        width: 96vw;
-        max-width: 96vw;
-      }
-      .topology-image-wrap {
-        height: 60vh;
-        max-height: 60vh;
-      }
+      body { padding: 1rem 1rem 4rem 1rem; }
+      .dashboard { flex-direction: column; }
+      .contact-sidebar { position: static; width: 100%; order: 2; }
+      .main-area { order: 1; }
+      .main-content { padding: 1rem; }
+      .fixed-footer { font-size: 0.6rem; padding: 0.4rem 0.8rem; gap: 0.4rem; }
+      .search-input-row { flex-direction: column; align-items: stretch; }
+      .search-btn-single { width: 100%; }
+      .radio-group { gap: 0.8rem; }
+      .water-notification { right: 12px; bottom: 60px; font-size: 0.75rem; }
+      .modal-container.topology-modal { width: 96vw; max-width: 96vw; }
+      .topology-image-wrap { height: 60vh; max-height: 60vh; }
     }
   </style>
 </head>
@@ -1670,13 +1471,11 @@
           <div id="conditionalContainer"></div>
           <div id="stepsBuilderContainer"></div>
 
-          <!-- Main Generate Container -->
           <div id="mainGenerateContainer" class="main-generate-container" style="display:none;">
             <button id="generateMainBtn" class="btn-generate btn-generate-full">✨ Generate Template →</button>
             <div id="mainOutput" class="section-output"></div>
           </div>
 
-          <!-- Customer Lookup Direct Link -->
           <div id="customerLookupContainer" style="display:none;">
             <div class="template-output" style="border:1px solid var(--border-light); border-radius:0.75rem; margin-top:0.5rem;">
               <div style="margin-bottom:0.5rem; font-weight:600; color:var(--color-blue);">🔍 Customer Lookup</div>
@@ -1690,11 +1489,9 @@
             </div>
           </div>
 
-          <!-- Checkout Details Section -->
           <div id="techCheckoutSection" class="tech-checkout-section">
             <div class="section-title">📋 Checkout Details</div>
             
-            <!-- ServiceNow Task Search -->
             <div id="sapSearchContainer" class="sap-search-container">
               <div class="sap-title">🔍 ServiceNow Task Search</div>
               <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:0.5rem;">Auto-detects SAP numbers (starting with 302) vs Workmarket IDs</div>
@@ -1725,7 +1522,6 @@
             <div id="checkoutOutput" class="section-output checkout-output"></div>
           </div>
 
-          <!-- Combined Additional & Work Notes -->
           <div id="combinedNotesSection" class="combined-notes-section">
             <div class="section-title">Additional Notes</div>
             
@@ -1859,6 +1655,7 @@
         <button class="topology-btn" id="fatBrandsTopologyBtn" data-image="FB.jpeg" data-title="Fat Brands">🍔 Fat Brands</button>
         <button class="topology-btn" id="fogoDeChaoTopologyBtn" data-image="Fogo.jpeg" data-title="Fogo de Chao">🥩 Fogo de Chao</button>
         <button class="topology-btn" id="pizzaRanchTopologyBtn" data-image="PR.jpeg" data-title="Pizza Ranch">🍕 Pizza Ranch</button>
+        <button class="topology-btn" id="starkeyLabsTopologyBtn" data-image="SL.jpeg" data-title="Starkey Labs">🔬 Starkey Labs</button>
         <button class="topology-btn" id="steakNShakeTopologyBtn" data-image="SNS.jpeg" data-title="Steak n' Shake">🥤 Steak n' Shake</button>
         <button class="topology-btn" id="tacoJohnsTopologyBtn" data-image="TJ.jpeg" data-title="Taco Johns">🌮 Taco Johns</button>
       </div>
@@ -1916,7 +1713,7 @@ Moving forward, you may also contact the SageVoice Support team directly at +1 (
   </div>
 </div>
 
-<!-- Topology Image Modal (fit + zoom + pan) -->
+<!-- Topology Image Modal -->
 <div id="topologyModal" class="modal-overlay">
   <div class="modal-container topology-modal">
     <div class="modal-header topology">
@@ -1940,13 +1737,11 @@ Moving forward, you may also contact the SageVoice Support team directly at +1 (
 
 <div id="toast" class="toast-msg">✅ Copied!</div>
 
-<!-- Water consumption notification -->
 <div id="waterNotification" class="water-notification" role="status" aria-live="polite">
   <span class="drop-icon">💧</span>
   <span>Water consumed: <span class="water-amount" id="waterAmount">0.00 mL</span></span>
 </div>
 
-<!-- Fixed Footer Bar -->
 <div class="fixed-footer">
   <span>⚡ Built with</span>
   <span class="heart">❤️</span>
@@ -1958,12 +1753,9 @@ Moving forward, you may also contact the SageVoice Support team directly at +1 (
 </div>
 
 <script>
-  // =============================================================
   // DARK MODE TOGGLE
-  // =============================================================
   let darkMode = false;
   const darkModeBtn = document.getElementById('darkModeBtn');
-  
   darkModeBtn.addEventListener('click', () => {
     document.body.classList.toggle('dark');
     darkMode = !darkMode;
@@ -1971,9 +1763,7 @@ Moving forward, you may also contact the SageVoice Support team directly at +1 (
     showToast(`🌓 ${darkMode ? 'Dark' : 'Light'} mode enabled`);
   });
 
-  // =============================================================
   // WATER TRACKER
-  // =============================================================
   let waterTrackerEnabled = true;
   let waterNotifyTimer = null;
   const waterTrackerBtn = document.getElementById('waterTrackerBtn');
@@ -1998,17 +1788,12 @@ Moving forward, you may also contact the SageVoice Support team directly at +1 (
 
   function showWaterNotification(templateId) {
     if (!waterTrackerEnabled) return;
-
     const ml = getRandomWaterAmount(templateId);
     const display = ml >= 1000 ? (ml / 1000).toFixed(2) + ' L' : ml.toFixed(2) + ' mL';
-
     waterAmountEl.textContent = display;
     waterNotification.classList.add('show');
-
     if (waterNotifyTimer) clearTimeout(waterNotifyTimer);
-    waterNotifyTimer = setTimeout(() => {
-      waterNotification.classList.remove('show');
-    }, 3200);
+    waterNotifyTimer = setTimeout(() => { waterNotification.classList.remove('show'); }, 3200);
   }
 
   waterTrackerBtn.addEventListener('click', () => {
@@ -2025,9 +1810,7 @@ Moving forward, you may also contact the SageVoice Support team directly at +1 (
     }
   });
 
-  // =============================================================
-  // SERVICE NOW TASK SEARCH - AUTO-DETECT VERSION
-  // =============================================================
+  // SERVICE NOW TASK SEARCH
   let detectedType = 'sap';
 
   function detectSearchType(value) {
@@ -2062,14 +1845,8 @@ Moving forward, you may also contact the SageVoice Support team directly at +1 (
     const input = document.getElementById('sapSearchInput');
     if (!input) return;
     const value = input.value.trim();
-    if (!value) {
-      showToast('⚠️ Please enter a search value');
-      input.focus();
-      return;
-    }
-
+    if (!value) { showToast('⚠️ Please enter a search value'); input.focus(); return; }
     detectSearchType(value);
-
     let url = '';
     if (detectedType === 'sap') {
       url = `https://sagenet.service-now.com/x_sagen_dp_task_list.do?sysparm_query=u_sap_numberSTARTSWITH${encodeURIComponent(value)}&sysparm_first_row=1&sysparm_view=case&sysparm_choice_query_raw=&sysparm_list_header_search=true`;
@@ -2082,23 +1859,15 @@ Moving forward, you may also contact the SageVoice Support team directly at +1 (
 
   const searchInput = document.getElementById('sapSearchInput');
   if (searchInput) {
-    searchInput.addEventListener('input', function() {
-      detectSearchType(this.value);
-    });
+    searchInput.addEventListener('input', function() { detectSearchType(this.value); });
     searchInput.addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        performSearch();
-      }
+      if (e.key === 'Enter') { e.preventDefault(); performSearch(); }
     });
   }
-
   document.getElementById('searchBtn')?.addEventListener('click', performSearch);
   detectSearchType('');
 
-  // =============================================================
   // TEMPLATE DEFINITIONS
-  // =============================================================
   const TEMPLATES = {
     customerlookup: {
       name: "Customer Lookup",
@@ -2175,18 +1944,14 @@ Moving forward, you may also contact the SageVoice Support team directly at +1 (
         let cpPart = conditionalState.cp ? this.cpSectionText : "";
         let bbPart = conditionalState.bb ? this.bbSectionText : "";
         const statusLine = this.getStatusLine(conditionalState.cp, conditionalState.bb);
-
         let result = this.bodyTemplateRaw
           .replace("{{STATUS_LINE}}", statusLine)
           .replace("{{CP_SECTION}}", cpPart)
           .replace("{{BB_SECTION}}", bbPart);
-
         result = result.replace(/\{\{fl\}\}/g, fieldValues.fl || "").replace(/\{\{address\}\}/g, fieldValues.address || "");
-
         if (!conditionalState.cp && !conditionalState.bb) {
           result = result.replace(statusLine, statusLine + "\n\n⚠️ No issue type selected (CP/BB). Please select at least one.");
         }
-
         return result;
       }
     },
@@ -2221,14 +1986,12 @@ Moving forward, you may also contact the SageVoice Support team directly at +1 (
         let stepsBullet = "";
         if (stepsList.length === 0) stepsBullet = "No steps recorded.\n";
         else stepsBullet = stepsList.map(step => `- ${step}`).join("\n");
-
         let nocLine = "";
         if (nocOption === 'casey') {
           nocLine = `\nWorked with Casey's NOC ${nocValue || '[NOC Name missing]'}`;
         } else if (nocOption === 'fiesta') {
           nocLine = `\nWorked with Fiesta HD ${fiestaValue || '[Fiesta HD Name missing]'}`;
         }
-
         return `Hello\n\n${fieldValues.caseNumber || ""} // ${fieldValues.fl || ""}\n\nReason for dispatch: ${fieldValues.reason || ""}\n\nFix info:\n${stepsBullet}${nocLine}\n\nTech good to go? Billable?`;
       },
       getCombinedNotesOutput: function(fieldValues, additionalValues, stepsList, nocOption, nocValue, fiestaValue, departureTime) {
@@ -2240,29 +2003,24 @@ Moving forward, you may also contact the SageVoice Support team directly at +1 (
           }
           return phone;
         }
-
         let additionalOutput = `Tech: ${additionalValues.tech || ''}\n`;
         additionalOutput += `CB#: ${formatPhoneNumber(additionalValues.tcb || '')}\n`;
         additionalOutput += `Posted in P06 dispatch approval`;
         if (additionalValues.appro && additionalValues.appro.trim() !== '') {
           additionalOutput += `\nApproved by: ${additionalValues.appro}`;
         }
-
         let stepsBullet = "";
         if (stepsList.length === 0) stepsBullet = "No steps recorded.";
         else stepsBullet = stepsList.map(step => `- ${step}`).join("\n");
-
         let nocLine = "";
         if (nocOption === 'casey') {
           nocLine = `\nPOC / NOC Caseys NOC: ${nocValue || '[NOC Name missing]'}`;
         } else if (nocOption === 'fiesta') {
           nocLine = `\nPOC / NOC Fiesta HD: ${fiestaValue || '[Fiesta HD Name missing]'}`;
         }
-
         let workNotesOutput = `Initial Findings: ${fieldValues.reason || ''}\n`;
         workNotesOutput += `Fix Info:\n${stepsBullet}${nocLine}\n`;
         workNotesOutput += `Departure Time: ${departureTime || ''}`;
-
         return additionalOutput + '\n\n' + workNotesOutput;
       }
     },
@@ -2309,12 +2067,10 @@ Moving forward, you may also contact the SageVoice Support team directly at +1 (
           'special': 'Special Handling'
         };
         const subOptionLabel = optionLabels[subDropdownValue] || subDropdownValue || 'N/A';
-        
         let wmTemplateLine = '';
         if (subDropdownValue !== 'na') {
           wmTemplateLine = `WM Template: ${subOptionLabel}\n\n`;
         }
-        
         if (radioValue === 'casey') {
           return `${wmTemplateLine}Short Description: ${fieldValues.sdesc || ''}
 
@@ -2350,10 +2106,9 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
       hasCheckoutFields: false,
       hasMainGenerate: true,
       generateOutput: function(fieldValues) {
-        const extraTimeValue = fieldValues.extraTime && fieldValues.extraTime.trim() !== '' 
-          ? fieldValues.extraTime 
+        const extraTimeValue = fieldValues.extraTime && fieldValues.extraTime.trim() !== ''
+          ? fieldValues.extraTime
           : 'N/A';
-        
         return `• Reason Dispatched: ${fieldValues.reasonDispatched || ''}
 • Work Performed: ${fieldValues.workPerformed || ''}
 • OOS Reason: ${fieldValues.oosReason || ''}
@@ -2363,9 +2118,7 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     }
   };
 
-  // =============================================================
   // APP STATE
-  // =============================================================
   let currentTemplateId = "customerlookup";
   let fieldValues = { provider: "", cid: "", ban: "", fl: "", address: "", caseNumber: "", reason: "", street: "", zip: "", sdesc: "", desc: "", reasonDispatched: "", workPerformed: "", oosReason: "", partsMaterials: "", extraTime: "" };
   let additionalValues = { tech: "", tcb: "", appro: "" };
@@ -2375,7 +2128,7 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
   let nocOption = "none";
   let nocValue = "";
   let fiestaValue = "";
-  
+
   let conditionalStates = {
     customerlookup: { cp: false, bb: false, noc: false },
     isp: { cp: false, bb: false, noc: false },
@@ -2384,16 +2137,14 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     techdispatchsow: { cp: false, bb: false, noc: false },
     oosreason: { cp: false, bb: false, noc: false }
   };
-  
+
   function getCurrentConditionalState() {
     return conditionalStates[currentTemplateId] || { cp: false, bb: false, noc: false };
   }
-  
+
   let techSteps = [];
 
-  // =============================================================
   // DOM ELEMENTS
-  // =============================================================
   const templateButtonsContainer = document.getElementById("templateButtonsContainer");
   const inputFieldsContainer = document.getElementById("inputFieldsContainer");
   const conditionalContainer = document.getElementById("conditionalContainer");
@@ -2439,9 +2190,7 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
   const closeTopologyModalBtn = document.getElementById("closeTopologyModalBtn");
   const closeTopologyFooterBtn = document.getElementById("closeTopologyFooterBtn");
 
-  // =============================================================
   // UTILITY FUNCTIONS
-  // =============================================================
   function showToast(msg = "✅ Copied to clipboard!") {
     if (window.toastTimeout) clearTimeout(window.toastTimeout);
     toastEl.textContent = msg;
@@ -2468,9 +2217,7 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     return phone;
   }
 
-  // =============================================================
   // CUSTOMER LOOKUP
-  // =============================================================
   function updateCustomerLookupLink() {
     const tpl = TEMPLATES.customerlookup;
     const streetEl = document.getElementById("field_street");
@@ -2491,9 +2238,7 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     }
   }
 
-  // =============================================================
   // MODAL FUNCTIONS
-  // =============================================================
   function openGhostModal() { ghostModal.classList.add("active"); }
   function closeGhostModal() { ghostModal.classList.remove("active"); }
   function copyGhostSpiel() {
@@ -2528,9 +2273,7 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     }
   }
 
-  // =============================================================
   // TOPOLOGY IMAGE VIEWER (fit + zoom + pan)
-  // =============================================================
   let topoScale = 1;
   let topoMinScale = 0.2;
   let topoMaxScale = 8;
@@ -2584,7 +2327,6 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     topologyImageWrap.classList.remove('dragging');
   }
 
-  // Wheel zoom
   topologyImageWrap.addEventListener('wheel', (e) => {
     if (!topoImg) return;
     e.preventDefault();
@@ -2595,7 +2337,6 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     applyTopoTransform();
   }, { passive: false });
 
-  // Drag to pan (mouse)
   topologyImageWrap.addEventListener('mousedown', (e) => {
     if (!topoImg) return;
     topoDragging = true;
@@ -2617,7 +2358,6 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     topologyImageWrap.classList.remove('dragging');
   });
 
-  // Touch drag (basic)
   topologyImageWrap.addEventListener('touchstart', (e) => {
     if (!topoImg || e.touches.length !== 1) return;
     topoDragging = true;
@@ -2637,12 +2377,9 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     topoDragging = false;
   });
 
-  // Reset button
   document.getElementById('resetTopologyZoomBtn')?.addEventListener('click', resetTopologyView);
 
-  // =============================================================
   // CONTACT COPY
-  // =============================================================
   function initContactCopy() {
     const contactItems = document.querySelectorAll('.contact-item');
     contactItems.forEach(item => {
@@ -2659,9 +2396,7 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     });
   }
 
-  // =============================================================
   // CONTACT CATEGORY COLLAPSE TOGGLES (Show / Hide)
-  // =============================================================
   function initCategoryToggles() {
     document.querySelectorAll('.category-toggle').forEach(btn => {
       const targetId = btn.getAttribute('data-target');
@@ -2676,7 +2411,6 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
         e.stopPropagation();
         const cat = document.getElementById(targetId);
         if (!cat) return;
-
         const isCollapsed = cat.classList.toggle('collapsed');
         btn.textContent = isCollapsed ? 'Show' : 'Hide';
         btn.setAttribute('aria-expanded', String(!isCollapsed));
@@ -2684,13 +2418,11 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     });
   }
 
-  // =============================================================
   // SYNC FUNCTIONS
-  // =============================================================
   function syncFieldValuesFromDOM() {
     const tpl = TEMPLATES[currentTemplateId];
     if (!tpl) return;
-    
+
     if (tpl.hasCheckoutFields) {
       tpl.checkoutFields.forEach(f => {
         const el = document.getElementById(`field_${f.key}`);
@@ -2702,49 +2434,43 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
         if (el) fieldValues[f.key] = el.value;
       });
     }
-    
+
     if (tpl.hasAdditionalFields) {
       tpl.additionalFields.forEach(f => {
         const el = document.getElementById(`field_${f.key}`);
         if (el) additionalValues[f.key] = el.value;
       });
     }
-    
+
     if (tpl.hasWorkNotes && tpl.workNotesFields) {
       tpl.workNotesFields.forEach(f => {
         const el = document.getElementById(`field_${f.key}`);
         if (el) workNotesValues[f.key] = el.value;
       });
     }
-    
+
     const selectedNoc = document.querySelector('input[name="noc_option"]:checked');
-    if (selectedNoc) {
-      nocOption = selectedNoc.value;
-    }
-    
+    if (selectedNoc) nocOption = selectedNoc.value;
+
     const nocRefEl = document.getElementById("noc_reference_input");
     if (nocRefEl) nocValue = nocRefEl.value;
-    
+
     const fiestaRefEl = document.getElementById("fiesta_reference_input");
     if (fiestaRefEl) fiestaValue = fiestaRefEl.value;
-    
+
     if (currentTemplateId === "techcheckout") {
       const nocInputEl = document.getElementById("noc_text_input");
       if (nocInputEl) nocValue = nocInputEl.value;
     }
     if (currentTemplateId === "techdispatchsow") {
       const selectedRadio = document.querySelector(`input[name="sow_type_${currentTemplateId}"]:checked`);
-      if (selectedRadio) {
-        radioValues[currentTemplateId] = selectedRadio.value;
-      }
+      if (selectedRadio) radioValues[currentTemplateId] = selectedRadio.value;
       const subDropdownEl = document.getElementById(`subdropdown_${currentTemplateId}`);
       if (subDropdownEl) subDropdownValues[currentTemplateId] = subDropdownEl.value;
     }
   }
 
-  // =============================================================
   // RENDER FUNCTIONS
-  // =============================================================
   function renderConditionals() {
     conditionalContainer.innerHTML = "";
     const tpl = TEMPLATES[currentTemplateId];
@@ -2806,9 +2532,9 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
         </div>
       </div>`;
     checkoutConditionalContainer.appendChild(div);
-    
+
     toggleNocInputs();
-    
+
     document.querySelectorAll('input[name="noc_option"]').forEach(radio => {
       radio.addEventListener('change', toggleNocInputs);
     });
@@ -2817,10 +2543,10 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
   function toggleNocInputs() {
     const selected = document.querySelector('input[name="noc_option"]:checked');
     if (!selected) return;
-    
+
     const caseyInput = document.getElementById('caseyNocInput');
     const fiestaInput = document.getElementById('fiestaNocInput');
-    
+
     if (selected.value === 'casey') {
       caseyInput.style.display = 'block';
       fiestaInput.style.display = 'none';
@@ -2893,24 +2619,24 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     if (sapSearchContainer) {
       sapSearchContainer.style.display = tpl.hasSapSearch ? 'block' : 'none';
     }
-    
+
     checkoutFieldsContainer.innerHTML = "";
     const fragment = document.createDocumentFragment();
-    
+
     tpl.checkoutFields.forEach(f => {
       const group = document.createElement("div");
       group.className = "input-group";
       group.innerHTML = `<label>${f.label}${f.required ? " *" : ""}</label><input type="text" id="field_${f.key}" placeholder="${f.placeholder}" value="${escapeHtml(fieldValues[f.key] || "")}">`;
       fragment.appendChild(group);
-      
+
       const el = document.getElementById(`field_${f.key}`);
       if (el) {
-        el.addEventListener("input", (e) => { 
+        el.addEventListener("input", (e) => {
           fieldValues[f.key] = e.target.value;
         });
       }
     });
-    
+
     checkoutFieldsContainer.appendChild(fragment);
     renderCheckoutConditionals();
     renderCheckoutStepsBuilder();
@@ -2922,14 +2648,14 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
       combinedNotesSection.classList.remove('visible');
       return;
     }
-    
+
     const techValue = additionalValues.tech || '';
     const tcbValue = additionalValues.tcb || '';
     const approValue = additionalValues.appro || '';
     const departureValue = workNotesValues.departureTime || '';
-    
+
     combinedNotesSection.classList.add('visible');
-    
+
     additionalFieldsContainer.innerHTML = "";
     const addFragment = document.createDocumentFragment();
     tpl.additionalFields.forEach(f => {
@@ -2942,19 +2668,19 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
       else if (f.key === 'appro') value = approValue;
       group.innerHTML = `<label>${f.label}${required}</label><input type="text" id="field_${f.key}" placeholder="${f.placeholder}" value="${escapeHtml(value)}">`;
       addFragment.appendChild(group);
-      
+
       const el = document.getElementById(`field_${f.key}`);
       if (el) {
-        el.addEventListener("input", (e) => { 
+        el.addEventListener("input", (e) => {
           additionalValues[f.key] = e.target.value;
         });
       }
     });
     additionalFieldsContainer.appendChild(addFragment);
-    
+
     workNotesFieldsContainer.innerHTML = "";
     const workFragment = document.createDocumentFragment();
-    
+
     const timeGroup = document.createElement("div");
     timeGroup.className = "input-group";
     timeGroup.innerHTML = `
@@ -2962,9 +2688,9 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
       <input type="text" id="field_departureTime" placeholder="e.g., 2:30 PM EST" value="${escapeHtml(departureValue)}">
     `;
     workFragment.appendChild(timeGroup);
-    
+
     workNotesFieldsContainer.appendChild(workFragment);
-    
+
     const timeInput = document.getElementById('field_departureTime');
     if (timeInput) {
       timeInput.addEventListener('input', (e) => {
@@ -2976,27 +2702,27 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
   function renderSubDropdown(templateId) {
     const tpl = TEMPLATES[templateId];
     if (!tpl || !tpl.hasSubDropdown) return;
-    
+
     const group = document.getElementById(`subdropdown_group_${templateId}`);
     if (!group) return;
-    
+
     const currentRadio = radioValues[templateId] || 'casey';
     const subOptions = tpl.subDropdownOptions[currentRadio] || tpl.subDropdownOptions.casey;
-    
+
     let defaultSubValue = 'na';
     const currentSubValue = subDropdownValues[templateId] || defaultSubValue;
     const isValid = subOptions.some(opt => opt.value === currentSubValue);
     const finalValue = isValid ? currentSubValue : defaultSubValue;
-    
-    let subOptionsHTML = subOptions.map(opt => 
+
+    let subOptionsHTML = subOptions.map(opt =>
       `<option value="${opt.value}" ${finalValue === opt.value ? 'selected' : ''}>${opt.label}</option>`
     ).join('');
-    
+
     group.innerHTML = `<label>WM Template <span style="color:#e74c3c;">*</span></label>
       <select id="subdropdown_${templateId}">
         ${subOptionsHTML}
       </select>`;
-    
+
     const subDropdownEl = document.getElementById(`subdropdown_${templateId}`);
     if (subDropdownEl) {
       subDropdownValues[templateId] = finalValue;
@@ -3012,7 +2738,7 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     formTitleEl.textContent = `${tpl.name} details`;
     activeTemplateLabelSpan.textContent = tpl.name;
     inputFieldsContainer.innerHTML = "";
-    
+
     if (currentTemplateId === "customerlookup") {
       mainGenerateContainer.style.display = 'none';
       customerLookupContainer.style.display = 'block';
@@ -3021,7 +2747,7 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
         group.className = "input-group";
         group.innerHTML = `<label>${f.label}${f.required ? " *" : ""}</label><input type="text" id="field_${f.key}" placeholder="${f.placeholder}" value="${escapeHtml(fieldValues[f.key] || "")}">`;
         inputFieldsContainer.appendChild(group);
-        document.getElementById(`field_${f.key}`)?.addEventListener("input", (e) => { 
+        document.getElementById(`field_${f.key}`)?.addEventListener("input", (e) => {
           fieldValues[f.key] = e.target.value;
           updateCustomerLookupLink();
         });
@@ -3037,10 +2763,10 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
         if (tpl.hasRadio && tpl.radioOptions) {
           const group = document.createElement("div");
           group.className = "input-group";
-          
+
           let radioHTML = `<label>SOW Type <span style="color:#e74c3c;">*</span></label><div class="radio-group">`;
           const currentRadio = radioValues[currentTemplateId] || 'casey';
-          
+
           tpl.radioOptions.forEach(opt => {
             const checked = currentRadio === opt.value ? 'checked' : '';
             radioHTML += `
@@ -3053,7 +2779,7 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
           radioHTML += `</div>`;
           group.innerHTML = radioHTML;
           inputFieldsContainer.appendChild(group);
-          
+
           document.querySelectorAll(`input[name="sow_type_${currentTemplateId}"]`).forEach(radio => {
             radio.addEventListener("change", (e) => {
               radioValues[currentTemplateId] = e.target.value;
@@ -3061,26 +2787,26 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
             });
           });
         }
-        
+
         if (tpl.hasSubDropdown) {
           const group = document.createElement("div");
           group.className = "input-group";
           group.id = `subdropdown_group_${currentTemplateId}`;
-          
+
           const currentRadio = radioValues[currentTemplateId] || 'casey';
           const subOptions = tpl.subDropdownOptions[currentRadio] || tpl.subDropdownOptions.casey;
-          
+
           let defaultSubValue = 'na';
-          let subOptionsHTML = subOptions.map(opt => 
+          let subOptionsHTML = subOptions.map(opt =>
             `<option value="${opt.value}" ${defaultSubValue === opt.value ? 'selected' : ''}>${opt.label}</option>`
           ).join('');
-          
+
           group.innerHTML = `<label>WM Template <span style="color:#e74c3c;">*</span></label>
             <select id="subdropdown_${currentTemplateId}">
               ${subOptionsHTML}
             </select>`;
           inputFieldsContainer.appendChild(group);
-          
+
           const subDropdownEl = document.getElementById(`subdropdown_${currentTemplateId}`);
           if (subDropdownEl) {
             subDropdownValues[currentTemplateId] = defaultSubValue;
@@ -3089,7 +2815,7 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
             });
           }
         }
-        
+
         tpl.fields.forEach(f => {
           const group = document.createElement("div");
           group.className = "input-group";
@@ -3101,13 +2827,13 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
           }
           group.innerHTML = `<label>${f.label}${f.required ? " *" : ""}</label>${inputHTML}`;
           inputFieldsContainer.appendChild(group);
-          document.getElementById(`field_${f.key}`)?.addEventListener("input", (e) => { 
+          document.getElementById(`field_${f.key}`)?.addEventListener("input", (e) => {
             fieldValues[f.key] = e.target.value;
           });
         });
       }
     }
-    
+
     if (currentTemplateId === "noodles") {
       renderConditionals();
     } else {
@@ -3116,10 +2842,10 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     if (currentTemplateId !== "techcheckout") {
       stepsBuilderContainer.innerHTML = "";
     }
-    
+
     renderCheckoutFields();
     renderCombinedNotesFields();
-    
+
     mainOutput.innerHTML = '';
     checkoutOutput.innerHTML = '';
     combinedNotesOutput.innerHTML = '';
@@ -3130,30 +2856,24 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     renderSubDropdown(templateId);
   };
 
-  // =============================================================
   // GENERATE FUNCTIONS
-  // =============================================================
   function generateMainOutput() {
     const tpl = TEMPLATES[currentTemplateId];
     if (!tpl.hasMainGenerate) return;
     syncFieldValuesFromDOM();
 
     const missing = tpl.fields.filter(f => f.required && (!fieldValues[f.key] || fieldValues[f.key].trim() === "")).map(f => f.label);
-    
+
     if (tpl.hasRadio) {
       const radioVal = radioValues[currentTemplateId] || '';
-      if (!radioVal) {
-        missing.push('SOW Type');
-      }
+      if (!radioVal) missing.push('SOW Type');
     }
-    
+
     if (tpl.hasSubDropdown) {
       const subDropdownVal = subDropdownValues[currentTemplateId] || '';
-      if (!subDropdownVal) {
-        missing.push('WM Template');
-      }
+      if (!subDropdownVal) missing.push('WM Template');
     }
-    
+
     if (missing.length) {
       mainOutput.innerHTML = `<div style="color:#c05a2c; padding:0.5rem;">⚠️ Missing: ${missing.join(", ")}</div>`;
       return;
@@ -3174,7 +2894,7 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     }
 
     mainOutput.innerHTML = `<div class="template-output" style="border:1px solid var(--border-light); border-radius:0.75rem; margin-top:0.5rem;">${output.replace(/\n/g, '<br>')}</div>`;
-    
+
     const copyMainBtn = document.createElement('button');
     copyMainBtn.className = 'copy-btn';
     copyMainBtn.textContent = '📋 Copy';
@@ -3200,7 +2920,7 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
 
     const output = tpl.getCheckoutOutput(fieldValues, techSteps, nocOption, nocValue, fiestaValue);
     checkoutOutput.innerHTML = `<div class="template-output" style="border:1px solid var(--border-light); border-radius:0.75rem; margin-top:0.5rem;">${escapeHtml(output).replace(/\n/g, '<br>')}</div>`;
-    
+
     const copyCheckoutBtn = document.createElement('button');
     copyCheckoutBtn.className = 'copy-btn';
     copyCheckoutBtn.textContent = '📋 Copy';
@@ -3220,7 +2940,7 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
 
     const output = tpl.getCombinedNotesOutput(fieldValues, additionalValues, techSteps, nocOption, nocValue, fiestaValue, workNotesValues.departureTime);
     combinedNotesOutput.innerHTML = `<div class="template-output" style="border:1px solid var(--border-light); border-radius:0.75rem; margin-top:0.5rem;">${escapeHtml(output).replace(/\n/g, '<br>')}</div>`;
-    
+
     const copyCombinedBtn = document.createElement('button');
     copyCombinedBtn.className = 'copy-btn';
     copyCombinedBtn.textContent = '📋 Copy';
@@ -3233,9 +2953,7 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     showWaterNotification('combinedNotes');
   }
 
-  // =============================================================
   // TEMPLATE SWITCHING
-  // =============================================================
   function renderTemplateButtons() {
     templateButtonsContainer.innerHTML = "";
     Object.keys(TEMPLATES).forEach(id => {
@@ -3255,9 +2973,7 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
     });
   }
 
-  // =============================================================
   // EVENT LISTENERS
-  // =============================================================
   generateMainBtn.addEventListener("click", generateMainOutput);
   generateCheckoutBtn.addEventListener("click", generateCheckoutDetails);
   generateCombinedNotesBtn.addEventListener("click", generateCombinedNotes);
@@ -3272,21 +2988,16 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
   closeSagevoiceFooterBtn.addEventListener("click", closeSagevoiceModal);
   copySagevoiceBtn.addEventListener("click", copySagevoice);
 
-  ghostModal.addEventListener("click", (e) => {
-    if (e.target === ghostModal) closeGhostModal();
-  });
-  sagevoiceModal.addEventListener("click", (e) => {
-    if (e.target === sagevoiceModal) closeSagevoiceModal();
-  });
-  topologyModal.addEventListener("click", (e) => {
-    if (e.target === topologyModal) closeTopologyModal();
-  });
+  ghostModal.addEventListener("click", (e) => { if (e.target === ghostModal) closeGhostModal(); });
+  sagevoiceModal.addEventListener("click", (e) => { if (e.target === sagevoiceModal) closeSagevoiceModal(); });
+  topologyModal.addEventListener("click", (e) => { if (e.target === topologyModal) closeTopologyModal(); });
 
   // Topology buttons (alphabetical)
   const topologyButtons = [
     document.getElementById("fatBrandsTopologyBtn"),
     document.getElementById("fogoDeChaoTopologyBtn"),
     document.getElementById("pizzaRanchTopologyBtn"),
+    document.getElementById("starkeyLabsTopologyBtn"),
     document.getElementById("steakNShakeTopologyBtn"),
     document.getElementById("tacoJohnsTopologyBtn")
   ];
@@ -3303,9 +3014,7 @@ This is a "Team 4" client. Please call 1-773-475-4024 to check in with Team 4 of
   closeTopologyModalBtn.addEventListener("click", closeTopologyModal);
   closeTopologyFooterBtn.addEventListener("click", closeTopologyModal);
 
-  // =============================================================
   // INIT
-  // =============================================================
   initContactCopy();
   initCategoryToggles();
   renderTemplateButtons();
